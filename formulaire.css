@@ -132,6 +132,14 @@ li:hover .rem:has(.ed:empty),.rem:has(.ed:focus){line-height:normal}
 .tag-nouv{color:#18753C;font-weight:700}
 .x,.remettre{font:inherit;font-size:12.5px;background:none;border:0;cursor:pointer;margin-left:6px;padding:2px 4px;border-radius:4px}
 .x{color:#B00020;opacity:0}
+/* le bouton invisible ne doit pas prendre de place : sinon il passe à la ligne après un texte long (ligne vide) */
+.corps-fiche li{position:relative}
+.corps-fiche li>.x{position:absolute;left:-23px;top:0;margin:0;padding:0 5px;background:#fff;line-height:inherit}
+.ct>.x{position:absolute;right:2px;top:4px;margin:0}
+.x .x-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* adresses longues : coupées dans la colonne au lieu de déborder */
+.page-fiche .ed{max-width:100%;overflow-wrap:anywhere}
+.cols-fiche>*{min-width:0} /* une adresse longue ne doit pas élargir la colonne (téléphone) */
 li:hover>.x,.ct:hover>.x,.x:focus{opacity:1}
 .remettre{color:var(--bleu);font-weight:700}
 .plus{font:inherit;font-size:13.5px;color:var(--bleu);background:#fff;border:1px dashed #9FA8DA;border-radius:6px;padding:5px 10px;margin:6px 0 4px;cursor:pointer}
@@ -165,5 +173,6 @@ li:hover>.x,.ct:hover>.x,.x:focus{opacity:1}
 @media (max-width:760px){
   .choix{grid-template-columns:1fr}.page-fiche{padding:18px 16px}
   .cols-fiche{grid-template-columns:1fr}.x{opacity:1}
+  .corps-fiche li>.x,.ct>.x{position:static;margin-left:6px;background:none}.x .x-lib{position:static;width:auto;height:auto;clip:auto}
 }
 .choix.reprise{border-left:5px solid #C08400}

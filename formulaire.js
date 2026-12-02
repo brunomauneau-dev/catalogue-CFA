@@ -320,7 +320,8 @@ function ed(t, i, c, v, ph, cls = "", multi = false) {
   return `<span class="ed${mod ? " mod" : ""}${err ? " erreur" : ""}${cls ? " " + cls : ""}" contenteditable="true" spellcheck="true"
     data-t="${t}" data-i="${i}" data-c="${c}" data-ph="${esc(ph)}"${multi ? ' data-multi="1"' : ""} role="textbox" aria-label="${esc(ph)}">${esc(v ?? "")}</span>${err ? `<span class="err-txt">${esc(err)}</span>` : ""}`;
 }
-const btnX = (quoi, i, lib = "retirer") => `<button class="x" data-retirer="${quoi}" data-i="${i}" title="${lib === "retirer" ? "Retirer" : lib}">✕ ${lib}</button>`;
+// « ✕ » seul sur ordinateur (posé dans la marge, sans décaler le texte), « ✕ retirer » sur téléphone
+const btnX = (quoi, i, lib = "retirer") => `<button class="x" data-retirer="${quoi}" data-i="${i}" title="${lib === "retirer" ? "Retirer" : lib}" aria-label="${lib === "retirer" ? "Retirer" : lib}"><span aria-hidden="true">✕</span><span class="x-lib" aria-hidden="true"> ${lib}</span></button>`;
 const btnRemettre = (quoi, i) => `<button class="remettre" data-remettre="${quoi}" data-i="${i}">↶ remettre</button>`;
 
 function afficherPage() {
@@ -409,7 +410,7 @@ function afficherPage() {
         <div class="corps-fiche">
           <h3>FORMATIONS PROPOSÉES</h3>${forms}${ajoutForm}
           <h3 class="sep">MODALITÉS D’ACCOMPAGNEMENT</h3>
-          ${PRESENTATION in FICHE ? `<p class="pres">${ed("fiche", 0, PRESENTATION, FICHE[PRESENTATION], "Présentez votre accompagnement en quelques lignes (facultatif)", "ph-discret", true)}</p>` : ""}
+          ${PRESENTATION in FICHE ? `<p class="pres">${ed("fiche", 0, PRESENTATION, FICHE[PRESENTATION], "Présentez votre accompagnement en quelques lignes (facultatif)", "", true)}</p>` : ""}
           ${acts}${ajoutAct}
         </div>
       </div>

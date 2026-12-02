@@ -42,6 +42,26 @@ test("page", "ouverture : fiche affichée comme dans le catalogue, choix « Rien
   verifier((await p.locator(".ct.a-verif").count()) === 1, "contact « À vérifier » signalé");
   await capture(p, "page-ouverture"); await sansErreur(p); await p.close();
 });
+test("page", "mise en page : adresse longue coupée dans sa colonne, pas de ligne vide après un texte long (ordinateur et téléphone)", async () => {
+  for (const largeur of [1440, 390]) {
+    const p = await page("index.html", { largeur });
+    const saisir = async (sel, txt) => { await p.locator(sel).first().click(); await p.keyboard.press("Control+A"); await p.keyboard.type(txt); await p.locator(".titre-fiche").click(); await p.waitForTimeout(120); };
+    await saisir('.cote-fiche [data-c="Mail"]', "prenom.nom-tres-long@organisme-de-formation-fictif.fr");
+    await saisir('.corps-fiche [data-t="accomp"][data-c="Action"]', "Action fictive au texte volontairement long pour remplir toute la largeur de la colonne et passer à la ligne suivante");
+    const r = await p.evaluate(() => {
+      const R = e => e.getBoundingClientRect(), cote = document.querySelector(".cote-fiche"), page = document.querySelector(".page-fiche"), out = [];
+      for (const e of cote.querySelectorAll(".ed")) if (R(e).right > R(cote).right + 1) out.push("déborde : " + e.textContent);
+      for (const e of page.querySelectorAll("*")) if (R(e).right > R(page).right + 1 && R(e).width) { out.push("sort de la page : " + e.tagName); break; }
+      for (const li of document.querySelectorAll(".corps-fiche li, .ct")) {
+        const kids = [...li.children].filter(k => getComputedStyle(k).position !== "absolute" && getComputedStyle(k).opacity !== "0");
+        if (R(li).bottom - Math.max(...kids.map(k => R(k).bottom)) > 12) out.push("ligne vide : " + li.textContent.trim().slice(0, 40));
+      }
+      return out;
+    });
+    verifier(!r.length, `${largeur} px : ${r.slice(0, 3).join(" | ")}`);
+    await sansErreur(p); await p.close();
+  }
+});
 test("page", "correction en place, mise en forme du téléphone et contrôle", async () => {
   const p = await page("index.html");
   const tel = () => p.locator('.cote-fiche [data-c="Telephone"]').first();
@@ -177,6 +197,26 @@ test("suivi", "publipostage : export CSV des envois (fiche sans adresse écarté
   verifier(/marquées? comme envoyée/.test(await p.locator(".bandeau").first().innerText()), "marquage confirmé");
   await p.locator(".recap").screenshot({ path: path.join(SORTIE, "captures", "suivi-publipostage.png") });
   await sansErreur(p); await p.close();
+});
+test("suivi", "« n changements » : fenêtre de comparaison (liste, deux fiches surlignées, Échap)", async () => {
+  for (const largeur of [1440, 390]) {
+    const p = await page("suivi.html", { largeur });
+    const nb = parseInt(await p.locator("[data-comparer]").first().innerText(), 10);
+    await p.locator("[data-comparer]").first().click(); await p.waitForTimeout(200);
+    verifier(await p.locator("#comparaison").isVisible(), "fenêtre ouverte");
+    egal(await p.locator(".cmp-item").count(), nb, "un élément de liste par changement");
+    egal(await p.locator(".cmp-fiche").count(), 2, "les deux fiches côte à côte");
+    for (const cl of ["cmp-new", "cmp-mod", "cmp-del", "cmp-old"]) verifier(await p.locator(".cmp-fiche ." + cl).count() > 0, "surlignage " + cl);
+    verifier(await p.locator(".cmp-fiche .cmp-ct.cmp-new, .cmp-fiche .cmp-ct.cmp-del").count() === 2, "contacts ajouté et retiré surlignés");
+    await p.locator(".cmp-item").first().click(); await p.waitForTimeout(200);
+    egal(await p.locator(".cmp-vu").count(), 2, "ancienne et nouvelle valeur montrées");
+    const deborde = await p.evaluate(() => document.querySelector(".cmp-fenetre").scrollWidth > document.querySelector(".cmp-fenetre").clientWidth + 1);
+    verifier(!deborde, `${largeur} px : pas de débordement horizontal`);
+    if (largeur === 1440) await p.locator(".cmp-fenetre").screenshot({ path: path.join(SORTIE, "captures", "suivi-comparaison.png") });
+    await p.keyboard.press("Escape"); await p.waitForTimeout(150);
+    verifier(await p.locator("#comparaison").isHidden(), "Échap referme la fenêtre");
+    await sansErreur(p); await p.close();
+  }
 });
 test("suivi", "lien du formulaire en mode intégré (embed=true) ; fiche « en cours de correction »", async () => {
   const p = await page("suivi.html", { largeur: 1440 });
