@@ -223,3 +223,13 @@ body.cmp-ouverte{overflow:hidden}
   .cmp-corps{grid-template-columns:1fr;overflow:auto}.cmp-liste{border-right:0;border-bottom:1px solid var(--bord);overflow:visible}
   .cmp-deux{grid-template-columns:1fr;overflow:visible}.cmp-legende{display:none}
 }
+
+/* Aide à la mise en forme des pages d'information (catalogue) */
+.aide-mef{margin:6px 0 12px;font-size:13.5px}
+.aide-mef summary{cursor:pointer;font-weight:600;color:var(--bleu)}
+.aide-mef p{margin:8px 0}
+.aide-mef table{border-collapse:collapse;width:100%;background:#fff}
+.aide-mef th,.aide-mef td{border:1px solid var(--bord);padding:5px 8px;text-align:left;vertical-align:top}
+.aide-mef th{background:#F3F4FA;font-size:12.5px}
+.aide-mef code{background:#F1F2F8;padding:1px 4px;border-radius:3px;font-size:12.5px;white-space:pre-wrap}
+@media (max-width:700px){.aide-mef table,.aide-mef tbody,.aide-mef tr,.aide-mef td{display:block}.aide-mef thead{display:none}.aide-mef tr{border:1px solid var(--bord);margin-bottom:6px}.aide-mef td{border:0;padding:3px 8px}}

@@ -153,7 +153,24 @@ function afficher() {
         <p class="etat">Ordre (comme le catalogue 2026) : couverture, pages d'information, sommaire, « Autre (Greta) » (PDF fournis par les GRETA, repris tels quels), puis chaque département avec sa page de séparation ; établissements par ordre alphabétique. Les formations « Fermée » n'apparaissent pas.</p>
       </section>
       <section class="carte"><div class="entete"><h2>Pages d'information</h2><button class="mini" id="ajoutPage">+ Ajouter une page</button></div>
-        <p class="etat">Placées après la couverture. Mise en forme, en début de ligne : « @ » rubrique (petit surtitre), « >> » chapô, « ## » intertitre, « - » liste, « [ ] » case à cocher, « > » encadré, « ! » alerte, « ___ Libellé » ligne à remplir (« ___ A || B » : deux champs), « == Titre » colonne (deux à la suite : côte à côte ; « == » seul pour finir), « (1) Titre » interlocuteur numéroté. Dans le texte : <b>**gras**</b>, lien [texte](adresse).</p>
+        <p class="etat">Ces pages sont placées juste après la couverture. Ouvrez une page pour modifier son texte : l'aperçu à côté montre le résultat au fur et à mesure.</p>
+        <details class="aide-mef"><summary>Comment mettre en forme le texte ?</summary>
+          <p>Écrivez normalement. Pour obtenir une mise en forme, tapez le <b>signe</b> au tout début de la ligne, puis votre texte. Une ligne vide ajoute un espace.</p>
+          <table><thead><tr><th>Pour obtenir…</th><th>Tapez en début de ligne</th><th>Exemple</th></tr></thead><tbody>
+            <tr><td>Un petit titre au-dessus du titre de la page</td><td><code>@</code></td><td><code>@ Le dispositif</code></td></tr>
+            <tr><td>Une phrase d'introduction, en plus grand</td><td><code>&gt;&gt;</code></td><td><code>&gt;&gt; Depuis 2015, l'académie…</code></td></tr>
+            <tr><td>Un intertitre</td><td><code>##</code></td><td><code>## Pour qui ?</code></td></tr>
+            <tr><td>Une liste à puces</td><td><code>-</code></td><td><code>- les fiches des CFA</code></td></tr>
+            <tr><td>Une case à cocher</td><td><code>[ ]</code></td><td><code>[ ] contacter une entreprise</code></td></tr>
+            <tr><td>Un encadré (information importante)</td><td><code>&gt;</code></td><td><code>&gt; Les formations présentées sont…</code></td></tr>
+            <tr><td>Un encadré d'alerte, en orange</td><td><code>!</code></td><td><code>! L'inscription dépend du contrat.</code></td></tr>
+            <tr><td>Une ligne à remplir à la main</td><td><code>___</code> puis le libellé</td><td><code>___ Nom de la formation</code></td></tr>
+            <tr><td>Deux lignes à remplir côte à côte</td><td><code>___</code> et <code>||</code> entre les deux</td><td><code>___ Personne rencontrée || Date</code></td></tr>
+            <tr><td>Deux encadrés côte à côte, avec un titre</td><td><code>==</code> puis le titre, deux fois ; <code>==</code> seul pour finir</td><td><code>== Mes droits</code> … <code>== Mes obligations</code> … <code>==</code></td></tr>
+            <tr><td>Un interlocuteur numéroté (pastille 1, 2, 3…)</td><td>le numéro entre parenthèses</td><td><code>(1) Le médiateur</code> puis son texte en dessous</td></tr>
+            <tr><td>Un mot en gras, n'importe où</td><td>deux étoiles de chaque côté</td><td><code>**rémunération**</code></td></tr>
+            <tr><td>Un lien, n'importe où</td><td>texte entre crochets, adresse entre parenthèses</td><td><code>[service-public.fr](https://www.service-public.fr)</code></td></tr>
+          </tbody></table></details>
         ${blocPages || `<p class="etat">Aucune page.</p>`}</section>
     </div>
     <div class="cote">

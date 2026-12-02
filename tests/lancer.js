@@ -309,6 +309,13 @@ test("catalogue", "PDF complet (données fictives riches) : pages, rubriques, ti
 
 test("catalogue", "page d'information : conventions de mise en forme (aperçu et PDF)", async () => {
   const p = await page("catalogue.html");
+  // aide en clair : un tableau « pour obtenir… / tapez… / exemple », fermé par défaut
+  verifier(!(await p.locator(".aide-mef table").isVisible()), "aide repliée par défaut");
+  await p.click(".aide-mef summary");
+  const aide = await p.locator(".aide-mef").innerText();
+  for (const signe of ["@", ">>", "##", "[ ]", "___", "||", "==", "(1)", "**", "](https"]) verifier(aide.includes(signe), "aide : " + signe);
+  egal(await p.locator(".aide-mef tbody tr").count(), 13, "13 mises en forme expliquées");
+  await p.locator(".aide-mef").screenshot({ path: path.join(SORTIE, "captures", "catalogue-aide.png") });
   await p.click("details.pli summary");
   for (const [sel, n] of [[".ap-rub", 1], [".ap-chapo", 1], [".ap-encadre", 1], [".ap-alerte", 1], [".ap-champs div", 2], [".ap-case", 1], [".ap-col", 2], [".ap-num", 1]])
     egal(await p.locator(".apercu-page " + sel).count(), n, "aperçu : " + sel);
