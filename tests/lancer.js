@@ -149,6 +149,35 @@ test("suivi", "mails : repli sur les contacts, fiche sans adresse signalée, phr
   verifier((await p.locator(".sous.retard", { hasText: "aucune adresse mail" }).count()) === 1, "fiche sans adresse signalée");
   await sansErreur(p); await p.close();
 });
+test("suivi", "publipostage : export CSV des envois (fiche sans adresse écartée), puis marquage", async () => {
+  const p = await page("suivi.html", { largeur: 1440 });
+  const attendu = await p.evaluate(() => {
+    const modele = D.fiches.find(f => f.Campagne === CAMP.id && etape(f) === 0);
+    for (let k = 1; k <= 3; k++) D.fiches.push({ ...modele, id: 900 + k, Etablissement: "CFA fictif " + k, Code: "code-fictif-" + k, Mail: "contact" + k + "@cfa-fictif.fr" });
+    const a = D.fiches.filter(f => f.Campagne === CAMP.id && etape(f) === 0);
+    const sans = a[a.length - 1]; sans.Mail = ""; D.contacts.filter(c => c.Fiche === sans.id).forEach(c => c.Mail = "");
+    a[0].Etablissement = 'CFA "Fictif", Ville'; // guillemets et virgule à protéger dans le CSV
+    afficher(); return { n: a.length - 1, sans: sans.Etablissement };
+  });
+  const [dl] = await Promise.all([p.waitForEvent("download"), p.click('[data-publi="envois"]')]);
+  const csv = fs.readFileSync(await dl.path(), "utf8");
+  const lignesCsv = []; let cur = [], cel = "", q = false; // lecture CSV (guillemets, retours à la ligne dans les cellules)
+  for (let i = 0; i < csv.length; i++) { const c = csv[i];
+    if (q) { if (c === '"' && csv[i + 1] === '"') { cel += '"'; i++; } else if (c === '"') q = false; else cel += c; }
+    else if (c === '"') q = true; else if (c === ",") { cur.push(cel); cel = ""; } else if (c === "\n") { cur.push(cel.replace(/\r$/, "")); lignesCsv.push(cur); cur = []; cel = ""; } else cel += c; }
+  egal(lignesCsv[0].join("|"), "Mail|Etablissement|Objet|Texte|Lien|Date_limite", "en-têtes");
+  egal(lignesCsv.length - 1, attendu.n, "une ligne par fiche à envoyer avec une adresse");
+  verifier(lignesCsv.every(l => l.length === 6), "6 colonnes sur chaque ligne");
+  verifier(lignesCsv.some(l => l[1] === 'CFA "Fictif", Ville'), "guillemets et virgule protégés");
+  verifier(lignesCsv.slice(1).every(l => l[0].includes("@") && l[3].includes("Madame, Monsieur") && l[3].includes("\n")), "adresse et texte complet sur plusieurs lignes");
+  verifier(lignesCsv.slice(1).filter(l => l[4]).every(l => /Code_=[^&]+&embed=true/.test(l[4]) && l[3].includes(l[4])), "lien personnel dans le texte");
+  verifier(!lignesCsv.some(l => l[1] === attendu.sans), "fiche sans adresse écartée");
+  verifier((await p.locator(".bandeau").first().innerText()).includes(attendu.sans), "fiche écartée signalée");
+  await p.click("[data-marquer-export]"); await p.waitForTimeout(200);
+  verifier(/marquées? comme envoyée/.test(await p.locator(".bandeau").first().innerText()), "marquage confirmé");
+  await p.locator(".recap").screenshot({ path: path.join(SORTIE, "captures", "suivi-publipostage.png") });
+  await sansErreur(p); await p.close();
+});
 test("suivi", "lien du formulaire en mode intégré (embed=true) ; fiche « en cours de correction »", async () => {
   const p = await page("suivi.html", { largeur: 1440 });
   await p.evaluate(() => { window.__o = []; window.open = u => { window.__o.push(u); return null; }; });

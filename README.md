@@ -48,6 +48,15 @@ Un clic sur un établissement ouvre sa fiche dans un panneau latéral (formulair
 le SAIO peut la corriger (modification notée dans les correspondances) ; une fiche close est en lecture seule.
 « ✕ Fermer » ou Échap referme le panneau (alerte si des modifications ne sont pas enregistrées).
 
+### Publipostage (Thunderbird, extension Mail Merge)
+
+Dans le récapitulatif : « Exporter les envois » (fiches à envoyer) et « Exporter les relances » (fiches en attente)
+téléchargent un CSV (UTF-8, séparateur virgule), une ligne par établissement, limité au département affiché :
+`Mail` (mail de l'établissement, à défaut ceux de ses contacts), `Etablissement`, `Objet`, `Texte` (mail complet, avec
+le lien personnel), `Lien`, `Date_limite`. Les fiches sans adresse mail sont écartées et signalées.
+Dans Thunderbird : brouillon en texte brut (À `{{Mail}}`, Objet `{{Objet}}`, corps `{{Texte}}`), puis Fichier › Mail Merge.
+Une fois les mails partis, « Marquer comme envoyées » note l'échange et la date d'envoi de toutes les fiches exportées.
+
 Troisième onglet « Catalogue » : génération du PDF (catalogue intégré, `window.CATALOGUE_INTEGRE`).
 
 Dans Grist : Widget personnalisé → URL `…/suivi.html`, données : table *Fiches*, accès complet.

@@ -16,6 +16,7 @@ let D = { fiches: [], formations: [], contacts: [], accomp: [], corresp: [], cam
 let CAMP = null, FILTRE = { etape: "", dep: "", texte: "", retard: false }, OUVERTE = null, MSG = null;
 let REPLIES = new Set(); // départements repliés dans « Toutes les fiches »
 let VUE = null, ONGLET = "encours", ARCH = null; // fiche affichée dans le formulaire lié ; onglet en cours / closes
+let EXPORT = null; // dernier export pour publipostage : { ids, relance } (fiches à marquer comme envoyées)
 let PANNEAU = null; // "nouvelle" (préparer la campagne suivante) ou "activer" (confirmation)
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -200,6 +201,16 @@ function afficher() {
       <div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${recues}"><i style="width:${tot ? Math.round(100 * recues / tot) : 0}%"></i></div>
       <ul>${item("", "Toutes les fiches", tot)}${item("0", "À envoyer", n("0"))}${item("1", "Envoyées, en attente", n("1"))}${item("2", "Reçues", recues)}
         ${item("ch", "Avec changements", nbChg())}${item("retard", "Sans réponse depuis 7 j", nbRetard(), nbRetard() ? "alerte" : "")}</ul>
+      <div class="recap-publi"><h4>Publipostage</h4>
+        <button class="mini contour" data-publi="envois"${n("0") ? "" : " disabled"}>Exporter les envois (${n("0")})</button>
+        <button class="mini contour" data-publi="relances"${n("1") ? "" : " disabled"}>Exporter les relances (${n("1")})</button>
+        ${EXPORT ? `<button class="mini prim" data-marquer-export>Marquer comme ${EXPORT.relance ? "relancées" : "envoyées"} (${EXPORT.ids.length})</button>` : ""}
+        <details><summary>Mode d'emploi (Thunderbird)</summary>
+          <ol><li>Installez l'extension <b>Mail Merge</b> de Thunderbird.</li>
+          <li>Exportez le fichier CSV ci-dessus.</li>
+          <li>Rédigez un brouillon en <b>texte brut</b> : À <code>{{Mail}}</code>, Objet <code>{{Objet}}</code>, corps <code>{{Texte}}</code>.</li>
+          <li>Sur le brouillon : Fichier › Mail Merge, source CSV, séparateur virgule, encodage UTF-8. Essayez d'abord en mode « Brouillons ».</li>
+          <li>Une fois les mails partis, revenez ici : « Marquer comme envoyées ».</li></ol></details></div>
       ${!camp.Date_limite ? `<p class="recap-date"><b class="alerte-txt">Date limite non renseignée</b><br>Les mails partent sans échéance (colonne Date_limite de la campagne).</p>` : ""}
       ${camp.Date_limite ? `<p class="recap-date">Date limite : ${esc(new Date(camp.Date_limite * 1000).toLocaleDateString("fr-FR"))}<br><b>${jours > 0 ? "J-" + jours : jours === 0 ? "Aujourd'hui" : "Dépassée de " + -jours + " j"}</b></p>` : ""}
     </aside>`;
@@ -364,6 +375,10 @@ function destinataires(f) {
   return [...new Set(D.contacts.filter(c => c.Fiche === f.id).flatMap(c => String(c.Mail || "").split("/")).map(m => m.trim()).filter(m => m.includes("@")))];
 }
 function mail(f, relance) {
+  const { objet, corps } = contenuMail(f, relance);
+  return `mailto:${destinataires(f).map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+}
+function contenuMail(f, relance) {
   const an = CAMP.Annee, lim = CAMP.Date_limite ? new Date(CAMP.Date_limite * 1000).toLocaleDateString("fr-FR") : "";
   const objet = `${relance ? "Relance - " : ""}Catalogue Accompagnement apprentissage ${an} - mise à jour de votre fiche - ${f.Etablissement || ""}`;
   const pdfFourni = horsDep(nomDep(f)); // GRETA : fiche fournie en PDF, pas de formulaire
@@ -382,7 +397,44 @@ function mail(f, relance) {
     lim ? `Merci de nous la retourner avant le ${lim}. Si rien n'a changé, vous pouvez l'envoyer telle quelle.` : "Si rien n'a changé, vous pouvez l'envoyer telle quelle.",
     "Ce lien est personnel : merci de ne pas le diffuser.", "", "Cordialement,", "Le SAIO",
   ].join("\n");
-  return `mailto:${destinataires(f).map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+  return { objet, corps, lim };
+}
+
+// ---------- Publipostage (Thunderbird, extension Mail Merge) ----------
+// Fichier CSV, une ligne par établissement : Mail, Etablissement, Objet, Texte (mail complet), Lien, Date_limite.
+// Les fiches sans adresse mail sont écartées (et signalées) ; rien n'est marqué tant que le SAIO ne l'a pas confirmé.
+const csvCellule = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+function fichesPublipostage(relance) {
+  return D.fiches.filter(f => f.Campagne === CAMP.id && etape(f) === (relance ? 1 : 0) && (!FILTRE.dep || (f.Departement || "Sans département") === FILTRE.dep))
+    .sort((a, b) => ordreDep(a.Departement || "", b.Departement || "") || String(a.Etablissement).localeCompare(b.Etablissement, "fr", { numeric: true }));
+}
+function exporterPublipostage(relance) {
+  const toutes = fichesPublipostage(relance);
+  if (toutes.some(f => !horsDep(nomDep(f))) && !CAMP.URL_formulaire) { MSG = { cl: "err", txt: "Renseignez l'adresse du formulaire (colonne URL_formulaire de la campagne)." }; return afficher(); }
+  const sansCode = toutes.filter(f => !horsDep(nomDep(f)) && !f.Code), sansMail = toutes.filter(f => !destinataires(f).length);
+  const ok = toutes.filter(f => !sansCode.includes(f) && !sansMail.includes(f));
+  if (!ok.length) { MSG = { cl: "err", txt: `Aucune fiche à ${relance ? "relancer" : "envoyer"} avec une adresse mail.` }; EXPORT = null; return afficher(); }
+  const lignesCsv = [["Mail", "Etablissement", "Objet", "Texte", "Lien", "Date_limite"].join(",")];
+  for (const f of ok) {
+    const { objet, corps, lim } = contenuMail(f, relance);
+    lignesCsv.push([destinataires(f).join(", "), f.Etablissement, objet, corps, horsDep(nomDep(f)) ? "" : lienFiche(f), lim].map(csvCellule).join(","));
+  }
+  const nom = `publipostage-${CAMP.Annee}-${relance ? "relances" : "envois"}${FILTRE.dep ? "-" + norm(FILTRE.dep).replace(/[^a-z0-9]+/g, "-") : ""}.csv`;
+  enregistrerOctets(new TextEncoder().encode(lignesCsv.join("\r\n") + "\r\n"), nom);
+  EXPORT = { ids: ok.map(f => f.id), relance };
+  const ecartees = [...sansMail.map(f => `${f.Etablissement} (aucune adresse mail)`), ...sansCode.map(f => `${f.Etablissement} (pas de code)`)];
+  MSG = { cl: ecartees.length ? "err" : "ok", txt: `Fichier ${nom} : ${pluriel(ok.length, "mail")} ${relance ? "de relance " : ""}prêt${ok.length > 1 ? "s" : ""} pour le publipostage.${ecartees.length ? ` Écartée${ecartees.length > 1 ? "s" : ""}, à traiter une par une : ${ecartees.join(", ")}.` : ""} Une fois les mails partis, cliquez sur « Marquer comme envoyées ».` };
+  afficher();
+}
+async function marquerExport() {
+  if (!EXPORT) return;
+  const { ids, relance } = EXPORT, auj = Math.floor(Date.now() / 86400000) * 86400;
+  const fiches = ids.map(id => D.fiches.find(f => f.id === id)).filter(f => f && etape(f) === (relance ? 1 : 0)); // déjà traitées entre-temps : ignorées
+  EXPORT = null;
+  if (!fiches.length) { MSG = { cl: "ok", txt: "Ces fiches sont déjà marquées." }; return afficher(); }
+  const a = [bulk("Correspondances", fiches.map(f => ({ Fiche: f.id, Date: auj, Type: "Mail envoyé", Objet: relance ? "Relance (publipostage)" : "Envoi du lien du formulaire (publipostage)" })))];
+  if (!relance) a.push(["BulkUpdateRecord", "Fiches", fiches.map(f => f.id), { Lien_envoye_le: fiches.map(() => maintenant()) }]);
+  await appliquer(a, `${pluriel(fiches.length, "fiche")} marquée${fiches.length > 1 ? "s" : ""} comme ${relance ? "relancée" : "envoyée"}${fiches.length > 1 ? "s" : ""} (publipostage du ${new Date().toLocaleDateString("fr-FR")}).`);
 }
 
 // ---------- Nouvelle campagne ----------
@@ -524,6 +576,8 @@ document.addEventListener("click", async e => {
     if (cible) { cible.scrollIntoView({ block: "nearest", behavior: "smooth" }); if (d.vers === "echanges") document.getElementById("eObjet")?.focus({ preventScroll: true }); }
     return;
   }
+  if (d.publi) return exporterPublipostage(d.publi === "relances");
+  if (d.marquerExport !== undefined) return marquerExport();
   if (d.envoyer) return envoyer(fiche(d.envoyer), false);
   if (d.relancer) return envoyer(fiche(d.relancer), true);
   if (d.panneau !== undefined) { PANNEAU = d.panneau || null; MSG = null; return afficher(); }
