@@ -84,11 +84,15 @@ function apparier(avant, apres, ...regles) { // règles de la plus stricte à la
   }
   return { paires, restants: [...libres] };
 }
-function changements(f) {
+// m (facultatif) : reçoit l'état de chaque élément pour la fenêtre de comparaison :
+// m.avant / m.apres : Map(ligne ou nom de champ -> { cl: "new" | "mod" | "old" | "del", ch: [n° de changement] })
+function changements(f, m) {
   const prec = D.fiches.find(x => x.id === f.Fiche_precedente);
   if (!prec) return null;
   const out = [];
-  for (const [c, lib] of CHAMPS) if (c in f && norm(f[c]) !== norm(prec[c])) out.push({ type: "Coordonnées", lib, avant: prec[c], apres: f[c] });
+  const note = (cote, cle, cl) => { if (!m || !cle || !cl) return; const e = m[cote].get(cle) || { cl, ch: [] }; if (cl === "del" || e.cl !== "del") e.cl = cl; e.ch.push(out.length - 1); m[cote].set(cle, e); };
+  const push = (d, avant, clAvant, apres, clApres) => { out.push(d); note("avant", avant, clAvant); note("apres", apres, clApres); };
+  for (const [c, lib] of CHAMPS) if (c in f && norm(f[c]) !== norm(prec[c])) push({ type: "Coordonnées", lib, avant: prec[c], apres: f[c] }, c, "old", c, "mod");
   const de = (t, id) => D[t].filter(r => r.Fiche === id);
   const fo0 = de("formations", prec.id), fo1 = de("formations", f.id);
   const memeFo = (a, b) => norm(a.Intitule) === norm(b.Intitule);
@@ -97,16 +101,16 @@ function changements(f) {
   for (const n of fo1) {
     const o = fo.paires.get(n);
     if (!o && fo.restants.some(x => memeFo(x, n))) continue; // traité plus bas (changement de site)
-    if (!o) out.push({ type: "Formation", lib: "Nouvelle", apres: n.Intitule });
-    else if (n.Statut === "Fermée" && o.Statut !== "Fermée") out.push({ type: "Formation", lib: "Fermée", avant: n.Intitule });
-    else if (norm(n.Remarque) !== norm(o.Remarque)) out.push({ type: "Formation", lib: "Remarque · " + n.Intitule, avant: o.Remarque, apres: n.Remarque });
+    if (!o) push({ type: "Formation", lib: "Nouvelle", apres: n.Intitule }, null, "", n, "new");
+    else if (n.Statut === "Fermée" && o.Statut !== "Fermée") push({ type: "Formation", lib: "Fermée", avant: n.Intitule }, o, "old", n, "del");
+    else if (norm(n.Remarque) !== norm(o.Remarque)) push({ type: "Formation", lib: "Remarque · " + n.Intitule, avant: o.Remarque, apres: n.Remarque }, o, "old", n, "mod");
   }
   // formations non appariées sur le même site : même intitulé ailleurs = changement de site
   for (const n of fo1.filter(n => !fo.paires.has(n))) {
     const o = fo.restants.find(x => memeFo(x, n));
-    if (o) { fo.paires.set(n, o); fo.restants.splice(fo.restants.indexOf(o), 1); out.push({ type: "Formation", lib: "Site · " + n.Intitule, avant: o.Lieu || "(sans site)", apres: n.Lieu || "(sans site)" }); }
+    if (o) { fo.paires.set(n, o); fo.restants.splice(fo.restants.indexOf(o), 1); push({ type: "Formation", lib: "Site · " + n.Intitule, avant: o.Lieu || "(sans site)", apres: n.Lieu || "(sans site)" }, o, "old", n, "mod"); }
   }
-  for (const o of fo.restants) out.push({ type: "Formation", lib: "Retirée", avant: o.Intitule });
+  for (const o of fo.restants) push({ type: "Formation", lib: "Retirée", avant: o.Intitule }, o, "del", null, "");
   const co0 = de("contacts", prec.id), co1 = de("contacts", f.id);
   // contacts rapprochés par nom, sinon par pôle / fonction
   const cle = c => norm(c.Nom) || norm(c.Fonction);
@@ -116,11 +120,11 @@ function changements(f) {
   const co = apparier(co0, co1, (a, b) => champsCt.every(c => norm(a[c]) === norm(b[c])), pareil);
   for (const n of co1) {
     const o = co.paires.get(n);
-    if (!o) { out.push({ type: "Contact", lib: "Nouveau · " + etiq(n), apres: n.Nom }); continue; }
+    if (!o) { push({ type: "Contact", lib: "Nouveau · " + etiq(n), apres: n.Nom }, null, "", n, "new"); continue; }
     for (const [c, lib] of [["Nom", "Nom"], ["Fonction", "Fonction"], ["Telephone", "Téléphone"], ["Mail", "Mail"]])
-      if (norm(n[c]) !== norm(o[c])) out.push({ type: "Contact", lib: lib + " · " + etiq(n), avant: o[c], apres: n[c] });
+      if (norm(n[c]) !== norm(o[c])) push({ type: "Contact", lib: lib + " · " + etiq(n), avant: o[c], apres: n[c] }, o, "old", n, "mod");
   }
-  for (const o of co.restants) out.push({ type: "Contact", lib: "Retiré · " + etiq(o), avant: o.Nom });
+  for (const o of co.restants) push({ type: "Contact", lib: "Retiré · " + etiq(o), avant: o.Nom }, o, "del", null, "");
   const ac0 = de("accomp", prec.id), ac1 = de("accomp", f.id);
   // une action reprise ne peut être que cochée, décochée ou réécrite : une action restée sans correspondance
   // dans la même catégorie est donc une action réécrite (appariement dans l'ordre de la fiche)
@@ -128,13 +132,13 @@ function changements(f) {
     (a, b) => b.id && norm(a.Groupe) === norm(b.Groupe));
   for (const n of ac1) {
     const o = ac.paires.get(n);
-    if (!o) out.push({ type: "Accompagnement", lib: "Nouvelle action", apres: n.Action });
+    if (!o) push({ type: "Accompagnement", lib: "Nouvelle action", apres: n.Action }, null, "", n, "new");
     else {
-      if (norm(o.Action) !== norm(n.Action)) out.push({ type: "Accompagnement", lib: "Action modifiée", avant: o.Action, apres: n.Action });
-      if (!!o.Cochee !== !!n.Cochee) out.push({ type: "Accompagnement", lib: n.Cochee ? "Cochée" : "Décochée", apres: n.Action });
+      if (norm(o.Action) !== norm(n.Action)) push({ type: "Accompagnement", lib: "Action modifiée", avant: o.Action, apres: n.Action }, o, "old", n, "mod");
+      if (!!o.Cochee !== !!n.Cochee) push({ type: "Accompagnement", lib: n.Cochee ? "Cochée" : "Décochée", apres: n.Action }, o, n.Cochee ? "" : "old", n, n.Cochee ? "new" : "del");
     }
   }
-  for (const o of ac.restants) out.push({ type: "Accompagnement", lib: "Retirée", avant: o.Action });
+  for (const o of ac.restants) push({ type: "Accompagnement", lib: "Retirée", avant: o.Action }, o, "del", null, "");
   return out;
 }
 
@@ -323,7 +327,7 @@ function ligne(f, s, close) {
   // GRETA : la fiche est un PDF ; « reçue » = PDF de l'année déposé (bouton « Déposer le PDF »)
   const nbCh = pdfFourni ? (e === 2 ? `<span class="pill p-ok">PDF ${esc(CAMP_DE(s))} déposé</span>` : `<span class="sous">PDF de l'an dernier</span>`)
     : ch === null ? `<span class="sous">pas de fiche l'an dernier</span>` : !ch.length ? `<span class="sous vide" title="Aucun changement">—</span>`
-    : `<button class="lien-fiche" data-ouvrir="${s.id}" data-vers="changements">${ch.length} changement${ch.length > 1 ? "s" : ""}</button>`;
+    : `<button class="lien-fiche" data-comparer="${s.id}" title="Comparer avec la fiche de l'an dernier">${ch.length} changement${ch.length > 1 ? "s" : ""}</button>`;
   const der = echanges(s)[0];
   const derBrut = der ? `${esc(der.Type)} · ${dateFr(der.Date)}` : s.Soumise_le ? `Reçue · ${dateFr(s.Soumise_le)}` : s.Lien_envoye_le ? `Lien envoyé · ${dateFr(s.Lien_envoye_le)}` : "";
   const msg = String(s.Message_CFA || "").trim();
@@ -597,6 +601,64 @@ document.addEventListener("click", async e => {
     return appliquer(a, marque ? "Échange enregistré : la fiche est marquée « Envoyée, en attente »." : "Échange enregistré.");
   }
 });
+
+// ---------- Fenêtre de comparaison (fiche de l'an dernier / fiche reçue) ----------
+// Ouverte par « n changements » : à gauche la liste des éléments modifiés, à droite les deux fiches côte à côte,
+// dans la présentation du catalogue, avec les éléments nouveaux, modifiés et retirés surlignés.
+const LIB_CL = { new: "ajouté", mod: "modifié", old: "ancienne valeur", del: "retiré" };
+function ficheComparee(f, marques, titre) {
+  const mq = cle => marques.get(cle), at = (e, cl = "") => e ? ` class="${cl ? cl + " " : ""}cmp-${e.cl}" data-ch="${e.ch.join(" ")}" title="${LIB_CL[e.cl]}"` : cl ? ` class="${cl}"` : "";
+  const champ = (c, txt) => `<div${at(mq(c))}>${esc(txt != null ? txt : f[c] || "")}</div>`;
+  const de = t => D[t].filter(r => r.Fiche === f.id);
+  const ville = [f.Code_postal, f.Ville].filter(Boolean).join(" ");
+  const coord = `<h4>Coordonnées</h4>${champ("Adresse")}${mq("Code_postal") || mq("Ville") ? `<div${at(mq("Code_postal") || mq("Ville"))}>${esc(ville)}</div>` : `<div>${esc(ville)}</div>`}
+    ${f.Telephone || mq("Telephone") ? champ("Telephone", "Tél. " + (f.Telephone || "")) : ""}${f.Mail || mq("Mail") ? champ("Mail") : ""}${f.Site_internet || mq("Site_internet") ? champ("Site_internet") : ""}`;
+  const cts = de("contacts").map(c => `<div${at(mq(c), "cmp-ct")}><b>${esc(c.Nom || "")}</b><i>${esc(c.Fonction || "")}</i>${c.Telephone ? `<div>${esc(c.Telephone)}</div>` : ""}${c.Mail ? `<div>${esc(c.Mail)}</div>` : ""}</div>`).join("") || `<p class="sous">Aucun contact.</p>`;
+  const fos = de("formations").filter(x => x.Statut !== "Fermée" || mq(x)), parSite = fos.some(x => x.Lieu), grp = new Map();
+  for (const x of fos) { const k = (parSite ? x.Lieu : null) || x.Filiere || "Autres formations"; if (!grp.has(k)) grp.set(k, []); grp.get(k).push(x); }
+  const forms = [...grp].map(([k, l]) => `<div class="cmp-grp">› ${esc(k)}</div><ul>${l.map(x => `<li${at(mq(x))}>${esc(x.Intitule)}${x.Remarque ? `<small>${esc(x.Remarque)}</small>` : ""}</li>`).join("")}</ul>`).join("") || `<p class="sous">Aucune formation.</p>`;
+  const acts = de("accomp").filter(x => x.Cochee || mq(x)).map(x => `<li${at(mq(x))}>${esc(x.Action)}</li>`).join("");
+  return `<article class="cmp-fiche"><div class="cmp-titre">${esc(titre)}</div>
+    <h3${at(mq("Etablissement"))}>${esc(f.Etablissement || "")}</h3>${f.Site || mq("Site") ? `<div${at(mq("Site"), "cmp-site")}>${esc(f.Site || "")}</div>` : ""}
+    <div class="cmp-cols"><div class="cmp-cote">${coord}<h4>Contacts</h4>${cts}</div>
+    <div><h4>Formations proposées</h4>${forms}<h4>Modalités d'accompagnement</h4>${f.Presentation_accompagnement ? `<p>${esc(f.Presentation_accompagnement)}</p>` : ""}<ul>${acts}</ul></div></div></article>`;
+}
+function comparer(id) {
+  const f = D.fiches.find(x => x.id === +id), prec = f && D.fiches.find(x => x.id === f.Fiche_precedente);
+  if (!f || !prec) return;
+  const m = { avant: new Map(), apres: new Map() }, ch = changements(f, m) || [];
+  const types = [...new Set(ch.map(d => d.type))];
+  const liste = types.map(t => `<h4>${esc(t)}</h4>` + ch.map((d, i) => [d, i]).filter(([d]) => d.type === t).map(([d, i]) => `<button class="cmp-item" data-ch-voir="${i}">
+      <span class="cmp-lib">${esc(d.lib)}</span>${d.avant ? `<span class="avant">${esc(d.avant)}</span>` : ""}${d.avant && d.apres ? `<span class="fl">→</span>` : ""}${d.apres ? `<span class="apres">${esc(d.apres)}</span>` : ""}</button>`).join("")).join("");
+  const msg = String(f.Message_CFA || "").trim();
+  let fen = document.getElementById("comparaison");
+  if (!fen) { fen = document.createElement("div"); fen.id = "comparaison"; fen.className = "cmp"; document.body.appendChild(fen); }
+  fen.innerHTML = `<div class="cmp-fond" data-fermer-cmp></div>
+    <div class="cmp-fenetre" role="dialog" aria-modal="true" aria-labelledby="cmpTitre">
+      <div class="cmp-tete"><div><div class="sur">Changements par rapport à ${esc(CAMP_DE(prec))}</div><h2 id="cmpTitre">${esc(f.Etablissement || "")}</h2></div>
+        <div class="cmp-legende"><span class="cmp-new">ajouté</span><span class="cmp-mod">modifié</span><span class="cmp-del">retiré</span></div>
+        <button class="btn sec" data-fermer-cmp>✕ Fermer</button></div>
+      <div class="cmp-corps">
+        <aside class="cmp-liste"><div class="cmp-nb">${pluriel(ch.length, "élément")} modifié${ch.length > 1 ? "s" : ""}</div>${msg ? `<div class="msg-bloc"><b>💬 Message de l’établissement</b><p>${esc(msg)}</p></div>` : ""}${liste || `<p class="etat">Aucun changement.</p>`}</aside>
+        <div class="cmp-deux">${ficheComparee(prec, m.avant, "Fiche " + CAMP_DE(prec) + " (catalogue)")}${ficheComparee(f, m.apres, "Fiche " + CAMP_DE(f) + (recue(f) ? " (reçue)" : " (en cours)"))}</div>
+      </div></div>`;
+  fen.hidden = false; document.body.classList.add("cmp-ouverte");
+  fen.querySelector(".cmp-tete .btn").focus();
+}
+function fermerComparaison() { const fen = document.getElementById("comparaison"); if (!fen || fen.hidden) return false; fen.hidden = true; document.body.classList.remove("cmp-ouverte"); return true; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-comparer],[data-fermer-cmp],[data-ch-voir]"); if (!b) return;
+  if (b.dataset.comparer) return comparer(b.dataset.comparer);
+  if (b.hasAttribute("data-fermer-cmp")) return fermerComparaison();
+  // élément de la liste : surligne et montre ses deux versions
+  const fen = document.getElementById("comparaison"), n = b.dataset.chVoir;
+  fen.querySelectorAll(".cmp-vu").forEach(x => x.classList.remove("cmp-vu"));
+  fen.querySelectorAll(".cmp-item").forEach(x => x.classList.toggle("actif", x === b));
+  const cibles = [...fen.querySelectorAll("[data-ch]")].filter(x => x.dataset.ch.split(" ").includes(n));
+  cibles.forEach(x => x.classList.add("cmp-vu"));
+  cibles.forEach(x => x.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && fermerComparaison()) e.stopImmediatePropagation(); }, true);
 
 // ---------- Panneau latéral (fiche ouverte par-dessus le tableau) ----------
 const tiroir = document.getElementById("tiroir");

@@ -42,6 +42,9 @@ Campagne en cours : un récapitulatif dans la marge de droite (fiches reçues su
 dont chaque compte sert de filtre (à envoyer, en attente, reçues, avec changements, sans réponse depuis 7 jours).
 Le chevron en début de ligne déplie les changements, les échanges et la prochaine action ; « n changements » et la cellule
 « Dernier échange » y mènent directement. Un échange « Mail envoyé » noté à la main fait passer la fiche à « Envoyée ».
+« n changements » ouvre une fenêtre de comparaison (fond grisé) : à gauche la liste des éléments modifiés, à droite la fiche
+de l'an dernier et la fiche reçue côte à côte, dans la présentation du catalogue, éléments ajoutés (vert), modifiés (jaune)
+et retirés (rouge, barrés) surlignés ; un clic sur un élément de la liste montre ses deux versions ; Échap referme.
 Le logo PDF de chaque ligne télécharge la fiche avec la mise en page du catalogue (moteur commun `pdf-fiches.js`).
 
 Un clic sur un établissement ouvre sa fiche dans un panneau latéral (formulaire intégré, `window.FORMULAIRE_INTEGRE`) :
