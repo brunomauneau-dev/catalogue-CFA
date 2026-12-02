@@ -113,6 +113,28 @@ test("page", "retour de l'établissement après une correction : bandeau de repr
   egal(await p.locator(".choix.reprise [data-envoyer-page]").count(), 1, "bouton d'envoi dans le bandeau");
   await capture(p, "page-reprise"); await sansErreur(p); await p.close();
 });
+test("page", "retour : tout ce qui a changé depuis l'an dernier reste surligné (pas seulement la visite en cours)", async () => {
+  const p = await page("index.html", { q: "?demo=retour" }); // corrections faites lors d'une visite précédente, déjà enregistrées
+  egal(await p.locator(".choix.reprise").count(), 1, "bandeau de reprise");
+  verifier(await p.locator('.cote-fiche [data-c="Telephone"]').first().evaluate(e => e.classList.contains("mod")), "téléphone modifié surligné");
+  verifier(await p.locator(".corps-fiche li", { hasText: "CAP Couvreur" }).locator(".nouv").count() === 1, "formation ajoutée en vert");
+  verifier(await p.locator('.corps-fiche [data-t="accomp"].mod').count() === 1, "action réécrite surlignée");
+  verifier(await p.locator(".corps-fiche li.barre", { hasText: "Job dating" }).count() === 1, "action retirée barrée");
+  verifier(await p.locator(".corps-fiche li", { hasText: "CAP Maçon" }).locator(".nouv").count() === 0, "formation inchangée non surlignée");
+  egal(await p.locator(".barre-bas .compte").innerText(), "4 modifications", "compteur depuis l'an dernier");
+  // la visite en cours n'ajoute rien à enregistrer tant qu'on ne touche à rien
+  await p.locator("[data-pause]").click(); await p.waitForTimeout(200);
+  await sansErreur(p); await p.close();
+});
+test("suivi", "copie de la fiche de l'an dernier (Version_precedente) pour le surlignage du formulaire", async () => {
+  const p = await page("suivi.html", { largeur: 1440 });
+  const v = await p.evaluate(() => JSON.parse(versionPrecedente(D.fiches.find(f => D.formations.some(x => x.Fiche === f.id)))));
+  verifier(v.fiche && "Etablissement" in v.fiche && "Telephone" in v.fiche && "Presentation_accompagnement" in v.fiche, "coordonnées copiées");
+  verifier(Array.isArray(v.formations) && v.formations.length > 0 && "Intitule" in v.formations[0] && !("id" in v.formations[0]), "formations copiées, sans identifiant");
+  verifier(Array.isArray(v.contacts) && Array.isArray(v.accomp), "contacts et actions copiés");
+  verifier(await p.evaluate(() => SUIVI.includes("Version_precedente") && SUIVI.includes("Brouillon_le") && SUIVI.includes("Message_CFA")), "colonnes de suivi non recopiées d'une campagne à l'autre");
+  await sansErreur(p); await p.close();
+});
 
 // ---------------------------------------------------------------- formulaire classique (SAIO et lien « formulaire classique »)
 async function classique() { const p = await page("index.html"); await p.click("[data-classique]"); await p.waitForTimeout(200); return p; }

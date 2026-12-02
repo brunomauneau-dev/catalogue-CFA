@@ -444,7 +444,17 @@ async function marquerExport() {
 // ---------- Nouvelle campagne ----------
 // Recopie les fiches dans une nouvelle campagne (inactive tant qu'on ne l'active pas) :
 // nouveaux codes, lien vers la fiche d'origine (pour la comparaison), formations fermées non reprises.
-const SUIVI = ["Code", "Campagne", "Fiche_precedente", "Lien_envoye_le", "Ouverte_le", "Soumise_le", "Finalisee_le", "Prochaine_action", "PDF_depose", "Document_fourni", "Code_actif"];
+const SUIVI = ["Code", "Campagne", "Fiche_precedente", "Lien_envoye_le", "Ouverte_le", "Soumise_le", "Finalisee_le", "Prochaine_action", "PDF_depose", "Document_fourni", "Code_actif", "Brouillon_le", "Message_CFA", "Version_precedente"];
+// Copie de la fiche de l'an dernier, rangée dans la nouvelle fiche (colonne Version_precedente) : le formulaire de
+// l'établissement, qui n'a pas accès à l'ancienne fiche, s'en sert pour surligner tout ce qui a changé depuis.
+function versionPrecedente(f) {
+  const pick = (r, cs) => Object.fromEntries(cs.map(c => [c, r[c] ?? ""]));
+  const de = t => D[t].filter(r => r.Fiche === f.id);
+  return JSON.stringify({ fiche: pick(f, [...CHAMPS.map(([c]) => c), "Presentation_accompagnement"]),
+    contacts: de("contacts").map(c => pick(c, ["Nom", "Fonction", "Telephone", "Mail"])),
+    formations: de("formations").filter(x => x.Statut !== "Fermée").map(x => pick(x, ["Intitule", "Filiere", "Lieu", "Remarque"])),
+    accomp: de("accomp").map(x => ({ ...pick(x, ["Groupe", "Action"]), Cochee: !!x.Cochee })) });
+}
 let COLONNES = null; // colonnes de données (hors formules) par table, lues dans les métadonnées
 
 async function colonnesDonnees() {
@@ -494,7 +504,8 @@ async function creerCampagne() {
     const garder = (table, r, exclure) => { const o = {}; for (const c of cols[table] || []) if (!exclure.includes(c) && c in r) o[c] = r[c]; return o; };
     const [campId] = (await grist.docApi.applyUserActions([["AddRecord", "Campagnes", null, {
       Annee: annee, Active: false, Date_limite: lim ? Date.parse(lim) / 1000 : null, URL_formulaire: CAMP.URL_formulaire || "" }]])).retValues;
-    const nouvelles = src.map(f => ({ ...garder("Fiches", f, SUIVI), Code: crypto.randomUUID(), Campagne: campId, Fiche_precedente: f.id }));
+    const nouvelles = src.map(f => ({ ...garder("Fiches", f, SUIVI), Code: crypto.randomUUID(), Campagne: campId, Fiche_precedente: f.id,
+      ...((cols.Fiches || []).includes("Version_precedente") ? { Version_precedente: versionPrecedente(f) } : {}) }));
     const ids = nouvelles.length ? (await grist.docApi.applyUserActions([bulk("Fiches", nouvelles)])).retValues[0] : [];
     const corresp = new Map(src.map((f, i) => [f.id, ids[i]]));
     const enfants = [];

@@ -23,7 +23,8 @@ let FICHES = [], FICHE = null, ORIG = null, REF = [];
 let ETAT = { contacts: [], formations: [], accomp: [] };
 let OUVERTS = new Set(["etab", "contacts"]);
 let MESSAGE = null, CERTIF = false, MOTIF = "";
-let BASE = null;          // fiche telle qu'à l'ouverture (surlignage des changements de la séance)
+let BASE = null;          // fiche de référence du surlignage : version de l'an dernier (colonne Version_precedente), à défaut fiche à l'ouverture
+const PREC = "Version_precedente"; // copie (JSON) de la fiche de l'an dernier, écrite à la création de la campagne : l'établissement n'a pas accès à cette fiche
 let CLASSIQUE = false;    // l'établissement préfère le formulaire classique
 let CAMPAGNE = null;      // campagne de la fiche (date limite)
 const MSG_CFA = "Message_CFA"; // message libre de l'établissement au SAIO (colonne facultative de Fiches)
@@ -59,7 +60,7 @@ async function charger() {
   const de = rows => rows.filter(r => r.Fiche === FICHE.id);
   ETAT = { contacts: de(co), formations: de(fo), accomp: de(ac) };
   ORIG = copie({ fiche: FICHE, ...ETAT });
-  if (!BASE || BASE.fiche.id !== FICHE.id) BASE = copie(ORIG);
+  if (!BASE || BASE.fiche.id !== FICHE.id) BASE = baseAnneePrecedente() || copie(ORIG);
   CAMPAGNE = (ca || []).find(c => c.id === FICHE.Campagne) || null;
   afficher();
   // Première ouverture par l'établissement : on coche l'étape « Ouverte » du suivi.
@@ -82,10 +83,41 @@ function demo() {
     accomp: [{ id: 1, Fiche: 1, Groupe: "Candidature et entretien", Action: "Entretien individuel", Cochee: true },
              { id: 2, Fiche: 1, Groupe: "Recherche d'entreprise", Action: "Job dating", Cochee: false }],
   };
+  if (/retour/.test(location.search)) { // démonstration d'un retour : la fiche a déjà été corrigée lors d'une visite précédente
+    FICHE[PREC] = JSON.stringify({ fiche: { ...FICHE, Telephone: "05 00 00 00 99" }, contacts: ETAT.contacts.map(({ id, Fiche, ...c }) => c),
+      formations: [{ Intitule: "CAP Maçon", Filiere: "Bâtiment, Travaux publics", Lieu: "", Remarque: "" }],
+      accomp: [{ Groupe: "Candidature et entretien", Action: "Entretien", Cochee: true }, { Groupe: "Recherche d'entreprise", Action: "Job dating", Cochee: true }] });
+    FICHE.Brouillon_le = Date.UTC(2026, 11, 1) / 1000;
+  }
   ORIG = copie({ fiche: FICHE, ...ETAT });
-  BASE = copie(ORIG);
+  BASE = baseAnneePrecedente() || copie(ORIG);
   CAMPAGNE = { Annee: "2027", Date_limite: Date.UTC(2026, 11, 16) / 1000 };
   afficher();
+}
+
+// ---------- Référence du surlignage : la fiche de l'an dernier ----------
+// Chaque ligne actuelle est rapprochée de sa version de l'an dernier (même contenu d'abord, puis même intitulé, nom,
+// fonction ou catégorie) ; elle en prend l'identifiant pour le surlignage. Ainsi, à chaque retour de l'établissement,
+// tout ce qui a changé depuis l'an dernier reste surligné, pas seulement les corrections de la visite en cours.
+function baseAnneePrecedente() {
+  let p; try { p = JSON.parse(FICHE[PREC] || "null"); } catch (e) { p = null; }
+  if (!p || !p.fiche) return null;
+  const base = { fiche: { ...copie(ORIG.fiche), ...p.fiche, id: FICHE.id, [MSG_CFA]: "" } };
+  const eg = (a, b, c) => simple(a[c]) === simple(b[c]), plein = (a, c) => !!simple(a[c]);
+  const regles = {
+    formations: [(a, b) => eg(a, b, "Intitule") && eg(a, b, "Lieu"), (a, b) => eg(a, b, "Intitule")],
+    contacts: [(a, b) => ["Nom", "Fonction", "Telephone", "Mail"].every(c => eg(a, b, c)), (a, b) => plein(a, "Nom") && eg(a, b, "Nom"), (a, b) => !plein(a, "Nom") && plein(a, "Fonction") && eg(a, b, "Fonction")],
+    accomp: [(a, b) => eg(a, b, "Action"), (a, b) => eg(a, b, "Groupe")],
+  };
+  for (const t of ["contacts", "formations", "accomp"]) {
+    const libres = [...(p[t] || [])], lignes = (ORIG[t] || []).filter(l => l.id); base[t] = [];
+    for (const regle of regles[t]) for (const l of lignes) {
+      if (base[t].some(b => b.id === l.id)) continue;
+      const k = libres.findIndex(a => regle(a, l)); if (k < 0) continue;
+      base[t].push({ ...(t === "formations" ? { Statut: "Maintenue" } : {}), ...libres[k], id: l.id }); libres.splice(k, 1);
+    }
+  }
+  return base;
 }
 
 // ---------- Comparaison avec l'état chargé ----------
@@ -384,7 +416,7 @@ function afficherPage() {
       <div class="boutons-ajout"><button class="btn" data-valider-action>Ajouter l’action</button><button class="lien-btn" data-fermer-ajout>Annuler</button></div></div>`
     : `<button class="plus" data-plus="action">+ ajouter une action</button>`;
 
-  const reprise = !n && FICHE.Brouillon_le && (!FICHE.Soumise_le || FICHE.Brouillon_le > FICHE.Soumise_le + 60);
+  const reprise = !nbModifs() && FICHE.Brouillon_le && (!FICHE.Soumise_le || FICHE.Brouillon_le > FICHE.Soumise_le + 60);
   const choix = reprise
     ? `<div class="choix reprise"><div><h2>${FICHE.Soumise_le ? `Vous avez corrigé votre fiche après l’avoir envoyée (dernière correction le ${dateFr(FICHE.Brouillon_le)}).` : `Vous avez commencé à corriger votre fiche le ${dateFr(FICHE.Brouillon_le)}.`}</h2>
        <p>Vos corrections sont enregistrées. Relisez votre fiche ci-dessous, complétez-la si besoin, puis envoyez-la au SAIO${lim ? ` avant le ${lim}` : ""}.</p></div>
