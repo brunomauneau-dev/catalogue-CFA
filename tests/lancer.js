@@ -371,6 +371,18 @@ test("catalogue", "fiche : adresse longue sur une ligne, ponctuation jamais en d
   await sansErreur(p); await p.close();
 });
 
+test("catalogue", "référentiel des intitulés : liste nationale cohérente (filières connues, pas de doublon, variantes rattachées)", async () => {
+  const J = JSON.parse(fs.readFileSync(path.join(RACINE, "referentiel/intitules.json"), "utf8"));
+  const cle = x => (x.diplome + " " + x.intitule).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’'\-,]/g, " ").replace(/\s+/g, " ").toLowerCase().trim();
+  verifier(J.intitules.length >= 250, "liste nationale complète : " + J.intitules.length);
+  verifier(J.intitules.every(x => J.filieres.includes(x.filiere)), "chaque intitulé dans une filière du catalogue");
+  verifier(J.intitules.every(x => ["CAP", "CAPa", "Bac pro"].includes(x.diplome) && /^[A-ZÉÈÀÂÎÔÛ]/.test(x.intitule)), "diplôme reconnu, majuscule initiale");
+  egal(new Set(J.intitules.map(cle)).size, J.intitules.length, "pas de doublon");
+  const toutes = J.intitules.flatMap(x => x.variantes.map(v => v.toLowerCase()));
+  egal(new Set(toutes).size, toutes.length, "une variante ne renvoie qu'à un intitulé");
+  verifier(J.filieres.every(f => J.intitules.some(x => x.filiere === f)), "aucune filière vide");
+});
+
 // ---------------------------------------------------------------- affichage : 3 largeurs, sans débordement
 for (const [fichier, nom, avant] of [["index.html", "formulaire"], ["suivi.html", "suivi"], ["suivi.html", "suivi-catalogue", async p => { await p.click('[data-onglet="catalogue"]'); await p.waitForTimeout(400); }], ["catalogue.html", "catalogue"]]) {
   for (const [lib, l, h] of LARGEURS) test("affichage", `${nom} · ${lib} (${l} px) : pas de débordement horizontal`, async () => {

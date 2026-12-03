@@ -109,8 +109,12 @@ La comparaison apparie les formations par intitulé et site : un même intitulé
 
 ## Référentiel des intitulés
 
-`referentiel/intitules.json` : référentiel **provisoire**, construit à partir des libellés du catalogue 2026,
-en attendant la référence officielle du SAIO.
+`referentiel/intitules.json` : référentiel des intitulés, liste nationale des CAP, CAP agricoles et baccalauréats
+professionnels (Onisep, jeu « Idéo-Formations initiales en France », data.onisep.fr, mise à jour du 1er octobre 2026 ;
+hors certificats propres à la Polynésie et à la Guyane), soit 287 intitulés rangés dans les 13 filières du catalogue.
+« variantes » : anciens libellés du catalogue 2026 reconnus pour un diplôme renommé (ex. « option A voitures
+particulières » → « option véhicules légers »). Il alimente la table Grist `Referentiel` (Diplome, Intitule, Filiere),
+dans laquelle l'établissement choisit une formation à ajouter.
 
 ## Import du catalogue 2026 (outils/)
 

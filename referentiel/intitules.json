@@ -1,6 +1,6 @@
 {
- "description": "Référentiel PROVISOIRE des intitulés de formations, inventé à partir des libellés du catalogue 2026 (aucune donnée personnelle). Il sera remplacé par la référence officielle du SAIO, complète : l'outil ne l'enrichit pas ; un intitulé non reconnu est à préciser avec l'établissement.",
- "version": "provisoire-2026-11-b",
+ "description": "Référentiel des intitulés : liste nationale des CAP, CAP agricoles et baccalauréats professionnels (Onisep, jeu « Idéo-Formations initiales en France », mis à jour le 1er octobre 2026), hors certificats propres à la Polynésie et à la Guyane. Chaque intitulé est rangé dans l'une des filières du catalogue ; « variantes » : anciens libellés (catalogue 2026) reconnus pour ce diplôme.",
+ "version": "onisep-2026-10-01",
  "filieres": [
   "Agriculture, Paysage, Forêt",
   "Alimentation, Métiers de bouche",
@@ -18,64 +18,31 @@
  ],
  "intitules": [
   {
-   "diplome": "Bac pro",
-   "intitule": "Aménagements paysagers",
-   "filiere": "Agriculture, Paysage, Forêt",
-   "variantes": [
-    "Agricole Aménagement Paysagers",
-    "Bac pro Aménagement paysagers"
-   ]
-  },
-  {
-   "diplome": "Bac pro",
-   "intitule": "Conduite de productions horticoles",
-   "filiere": "Agriculture, Paysage, Forêt",
-   "variantes": []
-  },
-  {
-   "diplome": "Bac pro",
-   "intitule": "Conduite et gestion de l’entreprise agricole",
-   "filiere": "Agriculture, Paysage, Forêt",
-   "variantes": [
-    "CGEA",
-    "Bac pro Conduite et gestion de l’entreprise agricole 2 options : grandes cultures ou polyculture élevage",
-    "Bac pro Conduite et gestion de l’entreprise agricole – polyculture élevage",
-    "Bac pro Conduite et gestion de l’entreprise agricole – support grandes cultures",
-    "Bac pro Conduite et gestion de l’entreprise agricole – support polyculture-elevage"
-   ]
-  },
-  {
-   "diplome": "Bac pro",
-   "intitule": "Conduite et gestion de l’entreprise hippique",
-   "filiere": "Agriculture, Paysage, Forêt",
-   "variantes": [
-    "CGEH"
-   ]
-  },
-  {
-   "diplome": "Bac pro",
-   "intitule": "Conduite et gestion de l’entreprise vitivinicole",
-   "filiere": "Agriculture, Paysage, Forêt",
-   "variantes": [
-    "CGEV",
-    "Conduite et Gestion de l'Entreprise Viti",
-    "Bac pro Conduite gestion entreprise vitivinicole"
-   ]
-  },
-  {
    "diplome": "CAP",
-   "intitule": "Conchyliculture",
+   "intitule": "Maritime conchyliculture",
    "filiere": "Agriculture, Paysage, Forêt",
-   "variantes": []
+   "variantes": [
+    "CAP Conchyliculture"
+   ],
+   "rncp": "40230"
   },
   {
    "diplome": "CAPa",
-   "intitule": "Jardinier paysagiste",
+   "intitule": "Agricultures des régions chaudes",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [],
+   "rncp": "38854"
+  },
+  {
+   "diplome": "CAPa",
+   "intitule": "Jardinier-paysagiste",
    "filiere": "Agriculture, Paysage, Forêt",
    "variantes": [
+    "CAPa Jardinier paysagiste",
     "CAP Agricole Jardinier Paysagiste",
     "CAP Jardinier Paysagiste"
-   ]
+   ],
+   "rncp": "38386"
   },
   {
    "diplome": "CAPa",
@@ -83,7 +50,15 @@
    "filiere": "Agriculture, Paysage, Forêt",
    "variantes": [
     "CAP Agricole Lad Cavalier d'Entrainement"
-   ]
+   ],
+   "rncp": "38387"
+  },
+  {
+   "diplome": "CAPa",
+   "intitule": "Maréchal-ferrant",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [],
+   "rncp": "38388"
   },
   {
    "diplome": "CAPa",
@@ -103,7 +78,7 @@
     "CAPa Métiers de l’agriculture, option production animale et grandes culture",
     "CAPa Métiers de l’agriculture, option viticulture"
    ],
-   "precision": "support à préciser : vigne et vin, productions horticoles, grandes cultures…"
+   "rncp": "40523"
   },
   {
    "diplome": "CAPa",
@@ -111,7 +86,8 @@
    "filiere": "Agriculture, Paysage, Forêt",
    "variantes": [
     "CAP Agricole Palefrenier Soigneur"
-   ]
+   ],
+   "rncp": "38389"
   },
   {
    "diplome": "CAPa",
@@ -119,39 +95,168 @@
    "filiere": "Agriculture, Paysage, Forêt",
    "variantes": [
     "CAP Agricole Travaux Forestiers"
-   ]
+   ],
+   "rncp": "38391"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Aménagements paysagers",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [
+    "Agricole Aménagement Paysagers",
+    "Bac pro Aménagement paysagers"
+   ],
+   "rncp": "38857"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite d’activités d’élevage et d’hébergement dans le secteur canin-félin",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [],
+   "rncp": "39155"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite de productions aquacoles",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [],
+   "rncp": "36787"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite de productions horticoles (arbres, arbustes, fruits, fleurs, légumes)",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [
+    "Bac pro Conduite de productions horticoles"
+   ],
+   "rncp": "38881"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite et gestion de l’entreprise agricole",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [
+    "CGEA",
+    "Bac pro Conduite et gestion de l’entreprise agricole 2 options : grandes cultures ou polyculture élevage",
+    "Bac pro Conduite et gestion de l’entreprise agricole – polyculture élevage",
+    "Bac pro Conduite et gestion de l’entreprise agricole – support grandes cultures",
+    "Bac pro Conduite et gestion de l’entreprise agricole – support polyculture-elevage"
+   ],
+   "rncp": "38316"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite et gestion de l’entreprise hippique",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [
+    "CGEH"
+   ],
+   "rncp": "38076"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite et gestion de l’entreprise vitivinicole",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [
+    "CGEV",
+    "Conduite et Gestion de l'Entreprise Viti",
+    "Bac pro Conduite gestion entreprise vitivinicole"
+   ],
+   "rncp": "38077"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Cultures marines",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [],
+   "rncp": "40097"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Forêt",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [],
+   "rncp": "36790"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Gestion des milieux naturels et de la faune",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [],
+   "rncp": "36789"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien en expérimentation animale",
+   "filiere": "Agriculture, Paysage, Forêt",
+   "variantes": [],
+   "rncp": "38385"
   },
   {
    "diplome": "CAP",
    "intitule": "Boucher",
    "filiere": "Alimentation, Métiers de bouche",
-   "variantes": []
+   "variantes": [],
+   "rncp": "37535"
   },
   {
    "diplome": "CAP",
    "intitule": "Boulanger",
    "filiere": "Alimentation, Métiers de bouche",
-   "variantes": []
+   "variantes": [],
+   "rncp": "42115"
   },
   {
    "diplome": "CAP",
-   "intitule": "Charcutier-traiteur",
+   "intitule": "Charcuterie-traiteur",
    "filiere": "Alimentation, Métiers de bouche",
    "variantes": [
+    "CAP Charcutier-traiteur",
     "Charcuterie Traiteur",
     "Charcuterie-traiteur",
     "CAP Charcuterie traiteur",
     "CAP Charcuterie-traiteur"
-   ]
+   ],
+   "rncp": "38631"
   },
   {
    "diplome": "CAP",
-   "intitule": "Chocolatier confiseur",
+   "intitule": "Chocolaterie-confiserie",
    "filiere": "Alimentation, Métiers de bouche",
    "variantes": [
+    "CAP Chocolatier confiseur",
     "Chocolaterie Confiserie",
     "CAP Chocolaterie confiserie"
-   ]
+   ],
+   "rncp": "38632"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Crémier-fromager",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": "37533"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Glacier fabricant",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": "41941"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Mareyage",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": "42116"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Pâtissier",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": "38765"
   },
   {
    "diplome": "CAP",
@@ -159,37 +264,332 @@
    "filiere": "Alimentation, Métiers de bouche",
    "variantes": [
     "Poissonnier Ecailler"
-   ]
+   ],
+   "rncp": "42137"
   },
   {
    "diplome": "CAP",
-   "intitule": "Pâtissier",
+   "intitule": "Primeur",
    "filiere": "Alimentation, Métiers de bouche",
-   "variantes": []
+   "variantes": [],
+   "rncp": "37604"
+  },
+  {
+   "diplome": "CAPa",
+   "intitule": "Opérateur en industries agroalimentaires, option conduite de machines",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": "38876"
+  },
+  {
+   "diplome": "CAPa",
+   "intitule": "Opérateur en industries agroalimentaires, option transformation de produits alimentaires",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": "38876"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Boucherie charcuterie traiteur",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Boulangerie pâtisserie, option A boulangerie",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Boulangerie pâtisserie, option B pâtisserie",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Poissonnier écailler traiteur",
+   "filiere": "Alimentation, Métiers de bouche",
+   "variantes": [],
+   "rncp": ""
   },
   {
    "diplome": "CAP",
-   "intitule": "Art et techniques de la bijouterie-joaillerie",
+   "intitule": "Accessoiriste réalisateur",
    "filiere": "Artisanat d'art, Mode",
-   "variantes": []
+   "variantes": [],
+   "rncp": "37299"
   },
   {
    "diplome": "CAP",
-   "intitule": "Cordonnier multiservice",
+   "intitule": "Accordeur de pianos",
    "filiere": "Artisanat d'art, Mode",
-   "variantes": []
+   "variantes": [],
+   "rncp": "36339"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Armurerie (fabrication et réparation)",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "38394"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Art et techniques de la bijouterie-joaillerie, option bijouterie-joaillerie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "36336"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Art et techniques de la bijouterie-joaillerie, option bijouterie sertissage",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "36336"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Art et techniques de la bijouterie-joaillerie, option polissage finition",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "36336"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Arts de la broderie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42105"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Arts de la dentelle, option aiguille",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42132"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Arts de la dentelle, option fuseaux",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42132"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Arts de la reliure",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37539"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Arts du tapis et de la tapisserie de lisse",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42113"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Arts du verre et du cristal",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "36426"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Arts et techniques du verre, option décorateur sur verre",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37302"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Arts et techniques du verre, option vitrailliste",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37302"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Assistant luthier du quatuor",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42108"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Bronzier, option A monteur en bronze",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42134"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Bronzier, option B ciseleur en bronze",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42134"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Bronzier, option C tourneur sur bronze",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42134"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Chaussure",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37241"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Cordonnerie multiservice",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [
+    "CAP Cordonnier multiservice"
+   ],
+   "rncp": "42122"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Cordonnier bottier",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37366"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Décoration en céramique",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "36338"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Doreur à la feuille ornemaniste",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42112"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Émailleur d’art sur métaux",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42111"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Encadreur",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37242"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Facture d’accordéon",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42419"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Facture de pianos",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42421"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Facture d’instruments à vent",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42420"
   },
   {
    "diplome": "CAP",
    "intitule": "Ferronnier d’art",
    "filiere": "Artisanat d'art, Mode",
-   "variantes": []
+   "variantes": [],
+   "rncp": "38392"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Fourrure",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37243"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Gravure, option A ornementation et impression",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Gravure, option B modelé et poinçon",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Horlogerie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37896"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Instruments coupants et de chirurgie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "39939"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Lapidaire, option A diamant",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42135"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Lapidaire, option B pierres de couleur",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42135"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Lutherie guitare",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42422"
   },
   {
    "diplome": "CAP",
    "intitule": "Maroquinerie",
    "filiere": "Artisanat d'art, Mode",
-   "variantes": []
+   "variantes": [],
+   "rncp": "38712"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Métiers de la mode - chapelier-modiste",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42123"
   },
   {
    "diplome": "CAP",
@@ -197,7 +597,8 @@
    "filiere": "Artisanat d'art, Mode",
    "variantes": [
     "Métiers de la Mode Vêtement Flou"
-   ]
+   ],
+   "rncp": "42124"
   },
   {
    "diplome": "CAP",
@@ -205,64 +606,232 @@
    "filiere": "Artisanat d'art, Mode",
    "variantes": [
     "Métiers de la Mode Vêtement Tailleur"
-   ]
+   ],
+   "rncp": "42125"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Métiers de l’entretien des textiles, option A blanchisserie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42127"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Métiers de l’entretien des textiles, option B pressing",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42127"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Modèles et moules céramiques",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "39647"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Orfèvre, option A tourneur repousseur",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Orfèvre, option B polisseur aviveur",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Orfèvre, option C planeur",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Orfèvre, option D ciseleur",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Ouvrier archetier",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "39711"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Plumasserie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "39134"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Rentrayeur, option A tapis",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42133"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Rentrayeur, option B tapisseries",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42133"
   },
   {
    "diplome": "CAP",
    "intitule": "Sellerie générale",
    "filiere": "Artisanat d'art, Mode",
-   "variantes": []
+   "variantes": [],
+   "rncp": "39037"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Sellier harnacheur",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37905"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Souffleur de verre, option enseigne lumineuse",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "39940"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Souffleur de verre, option verrerie scientifique",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "39940"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Taxidermiste",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "39704"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Tournage en céramique",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "36337"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Vannerie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37899"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Vêtement de peau",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42126"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Agroéquipement",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
+   "intitule": "Artisanat et métiers d’art - facteur d’orgues, option organier",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "41001"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Maintenance des matériels, option A matériels agricoles",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
+   "intitule": "Artisanat et métiers d’art - facteur d’orgues, option tuyautier",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "41001"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Maintenance des matériels, option B matériels de construction et de manutention",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
+   "intitule": "Artisanat et métiers d’art, option marchandisage visuel",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "36335"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Maintenance des matériels, option C matériels d’espaces verts",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
+   "intitule": "Artisanat et métiers d’art, option verrerie scientifique et technique",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "36425"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Maintenance des véhicules, option A voitures particulières",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": [
-    "Maintenance Véhicules opt. Véhicules légers",
-    "Bac pro Maintenance véhicules, option A voitures particulières"
-   ]
+   "intitule": "Métiers de la couture et de la confection",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "38729"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Maintenance des véhicules, option B véhicules de transport routier",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
+   "intitule": "Métiers de l’entretien des textiles, option A blanchisserie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42128"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Maintenance des véhicules, option C motocycles",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
+   "intitule": "Métiers de l’entretien des textiles, option B pressing",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "42128"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers du cuir, option chaussures",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37230"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers du cuir, option maroquinerie",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37230"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers du cuir, option sellerie garnissage",
+   "filiere": "Artisanat d'art, Mode",
+   "variantes": [],
+   "rncp": "37230"
   },
   {
    "diplome": "CAP",
    "intitule": "Carrossier automobile",
    "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
+   "variantes": [],
+   "rncp": "37601"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Charpentier de marine",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "38409"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Construction et aménagement de véhicules",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "40013"
   },
   {
    "diplome": "CAP",
@@ -270,7 +839,8 @@
    "filiere": "Automobile, Engins, Nautisme",
    "variantes": [
     "Maintenance des Matériels Opt. A Agricoles"
-   ]
+   ],
+   "rncp": "39330"
   },
   {
    "diplome": "CAP",
@@ -278,7 +848,8 @@
    "filiere": "Automobile, Engins, Nautisme",
    "variantes": [
     "CAP Maintenance de matériels, option B matériels de construction et de manutention"
-   ]
+   ],
+   "rncp": "39330"
   },
   {
    "diplome": "CAP",
@@ -286,51 +857,225 @@
    "filiere": "Automobile, Engins, Nautisme",
    "variantes": [
     "Maintenance des Matériels Opt. C Espaces Verts"
-   ]
+   ],
+   "rncp": "39330"
   },
   {
    "diplome": "CAP",
-   "intitule": "Maintenance des véhicules, option A voitures particulières",
+   "intitule": "Maintenance des véhicules, option motocycles",
    "filiere": "Automobile, Engins, Nautisme",
    "variantes": [
+    "CAP Maintenance des véhicules, option C motocycles",
+    "Maintenance des Véhicules opt. motocycles"
+   ],
+   "rncp": "40997"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Maintenance des véhicules, option véhicules de transport routier",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [
+    "CAP Maintenance des véhicules, option B véhicules de transport routier"
+   ],
+   "rncp": "40997"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Maintenance des véhicules, option véhicules légers",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [
+    "CAP Maintenance des véhicules, option A voitures particulières",
     "Maintenance des Véhicules opt. Véhicules légers",
     "MV VL"
-   ]
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Maintenance des véhicules, option B véhicules de transport routier",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Maintenance des véhicules, option C motocycles",
-   "filiere": "Automobile, Engins, Nautisme",
-   "variantes": [
-    "Maintenance des Véhicules opt. motocycles"
-   ]
+   ],
+   "rncp": "40997"
   },
   {
    "diplome": "CAP",
    "intitule": "Maintenance nautique",
    "filiere": "Automobile, Engins, Nautisme",
-   "variantes": []
+   "variantes": [],
+   "rncp": "37670"
   },
   {
    "diplome": "CAP",
-   "intitule": "Peintre en carrosserie",
+   "intitule": "Maritime",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "39406"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Peintre automobile",
    "filiere": "Automobile, Engins, Nautisme",
    "variantes": [
+    "CAP Peintre en carrosserie",
     "Peintre automobile",
     "CAP Peintre automobile"
-   ]
+   ],
+   "rncp": "37540"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Transport fluvial",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "38571"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Transports par câbles et remontées mécaniques",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "37306"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Aviation générale",
+   "intitule": "Agroéquipement",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "38384"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Carrossier peintre automobile",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "37913"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite et gestion des entreprises maritimes - commerce/plaisance professionnelle, option voile",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "40092"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite et gestion des entreprises maritimes - commerce/plaisance professionnelle, option yacht",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "40092"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Conduite et gestion des entreprises maritimes - pêche",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "40091"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Construction et aménagement de véhicules",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "40012"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Électromécanicien marine",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "40093"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance des matériels, option A matériels agricoles",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "39327"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance des matériels, option B matériels de construction et de manutention",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "39327"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance des matériels, option C matériels d’espaces verts",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "39327"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance des véhicules, option motocycles",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [
+    "Bac pro Maintenance des véhicules, option C motocycles"
+   ],
+   "rncp": "40996"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance des véhicules, option véhicules de transport routier",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [
+    "Bac pro Maintenance des véhicules, option B véhicules de transport routier"
+   ],
+   "rncp": "40996"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance des véhicules, option véhicules légers",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [
+    "Bac pro Maintenance des véhicules, option A voitures particulières",
+    "Maintenance Véhicules opt. Véhicules légers",
+    "Bac pro Maintenance véhicules, option A voitures particulières"
+   ],
+   "rncp": "40996"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance nautique",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "37698"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Polyvalent navigant pont/machine",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "40090"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Transport fluvial",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "38570"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Transports par câbles et remontées mécaniques",
+   "filiere": "Automobile, Engins, Nautisme",
+   "variantes": [],
+   "rncp": "37309"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Aéronautique, option avionique",
    "filiere": "Aéronautique",
-   "variantes": []
+   "variantes": [],
+   "rncp": "37700"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Aéronautique, option structure",
+   "filiere": "Aéronautique",
+   "variantes": [],
+   "rncp": "37700"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Aéronautique, option systèmes",
+   "filiere": "Aéronautique",
+   "variantes": [],
+   "rncp": "37700"
   },
   {
    "diplome": "Bac pro",
@@ -338,7 +1083,8 @@
    "filiere": "Aéronautique",
    "variantes": [
     "Aéronautique, opt. Avionique"
-   ]
+   ],
+   "rncp": "37928"
   },
   {
    "diplome": "Bac pro",
@@ -346,7 +1092,8 @@
    "filiere": "Aéronautique",
    "variantes": [
     "Aéronautique, opt. Structure"
-   ]
+   ],
+   "rncp": "37928"
   },
   {
    "diplome": "Bac pro",
@@ -354,53 +1101,69 @@
    "filiere": "Aéronautique",
    "variantes": [
     "Aéronautique, opt. Systèmes"
-   ]
+   ],
+   "rncp": "37928"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Technicien de scierie",
-   "filiere": "Bois, Ameublement",
-   "variantes": [
-    "TS"
-   ]
+   "intitule": "Aviation générale",
+   "filiere": "Aéronautique",
+   "variantes": [],
+   "rncp": "37914"
   },
   {
    "diplome": "CAP",
-   "intitule": "Arts du bois, option A sculpteur ornemaniste",
+   "intitule": "Arts du bois, option marqueteur",
    "filiere": "Bois, Ameublement",
    "variantes": [
-    "Arts du Bois Opt. A"
-   ]
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Arts du bois, option B tourneur",
-   "filiere": "Bois, Ameublement",
-   "variantes": [
-    "Arts du Bois Opt. B"
-   ]
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Arts du bois, option C marqueteur",
-   "filiere": "Bois, Ameublement",
-   "variantes": [
+    "CAP Arts du bois, option C marqueteur",
     "Arts du Bois Opt. C"
-   ]
+   ],
+   "rncp": "37301"
   },
   {
    "diplome": "CAP",
-   "intitule": "Conducteur opérateur de scierie",
+   "intitule": "Arts du bois, option sculpteur ornemaniste",
    "filiere": "Bois, Ameublement",
    "variantes": [
-    "COS"
-   ]
+    "CAP Arts du bois, option A sculpteur ornemaniste",
+    "Arts du Bois Opt. A"
+   ],
+   "rncp": "37301"
   },
   {
    "diplome": "CAP",
-   "intitule": "Tonnelier",
+   "intitule": "Arts du bois, option tourneur",
    "filiere": "Bois, Ameublement",
-   "variantes": []
+   "variantes": [
+    "CAP Arts du bois, option B tourneur",
+    "Arts du Bois Opt. B"
+   ],
+   "rncp": "37301"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Cannage paillage en ameublement",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "39649"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Conducteur-opérateur de scierie",
+   "filiere": "Bois, Ameublement",
+   "variantes": [
+    "CAP Conducteur opérateur de scierie",
+    "COS"
+   ],
+   "rncp": "37304"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Dessinateur industriel d’ameublement",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": ""
   },
   {
    "diplome": "CAP",
@@ -408,16 +1171,87 @@
    "filiere": "Bois, Ameublement",
    "variantes": [
     "Ebéniste"
-   ]
+   ],
+   "rncp": "37538"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Menuisier en sièges",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "39648"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Tapissier-tapissière d’ameublement en décor",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "37247"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Tapissier-tapissière d’ameublement en siège",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "37248"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Tonnelier",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "37671"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Métiers de l’électricité et de ses environnements connectés",
-   "filiere": "Bâtiment, Travaux publics",
+   "intitule": "Artisanat et métiers d’art, option tapissier d’ameublement",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "39646"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Étude et réalisation d’agencement",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "41837"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien constructeur bois",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "41866"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien de fabrication bois et matériaux associés",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "37308"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien de scierie",
+   "filiere": "Bois, Ameublement",
    "variantes": [
-    "MELEC",
-    "Métiers de l'Electricité et de ses Environnements"
-   ]
+    "TS"
+   ],
+   "rncp": "37307"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien menuisier agenceur",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "41867"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien modeleur",
+   "filiere": "Bois, Ameublement",
+   "variantes": [],
+   "rncp": "38313"
   },
   {
    "diplome": "CAP",
@@ -425,22 +1259,33 @@
    "filiere": "Bâtiment, Travaux publics",
    "variantes": [
     "Carreleur-Mosaïste"
-   ]
+   ],
+   "rncp": "39328"
   },
   {
    "diplome": "CAP",
    "intitule": "Charpentier bois",
    "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
+   "variantes": [],
+   "rncp": "41012"
   },
   {
    "diplome": "CAP",
-   "intitule": "Conducteur d’engins : travaux publics et carrières",
+   "intitule": "Conducteur d’engins de travaux publics et carrières",
    "filiere": "Bâtiment, Travaux publics",
    "variantes": [
+    "CAP Conducteur d’engins : travaux publics et carrières",
     "Conducteur engins : travaux publics et carrières",
     "CAP Conducteur engins : travaux publics et carrières"
-   ]
+   ],
+   "rncp": "40486"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Constructeur de réseaux de canalisations de travaux publics",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "40484"
   },
   {
    "diplome": "CAP",
@@ -449,13 +1294,8 @@
    "variantes": [
     "Constructeur de Routes et Aménagements Urbains",
     "CAP Constructeur de routes et aménagements urbains"
-   ]
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Constructeur de réseaux de canalisations de travaux publics",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
+   ],
+   "rncp": "40485"
   },
   {
    "diplome": "CAP",
@@ -463,75 +1303,15 @@
    "filiere": "Bâtiment, Travaux publics",
    "variantes": [
     "Constructeur d'ouvrages en béton arme"
-   ]
+   ],
+   "rncp": "40335"
   },
   {
    "diplome": "CAP",
    "intitule": "Couvreur",
    "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Installateur en froid et conditionnement d’air",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Maçon",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Menuisier aluminium-verre",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Menuisier fabricant",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Menuisier installateur",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Monteur en installations sanitaires",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Monteur en installations thermiques",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Métallier",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Métiers du plâtre et de l’isolation",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Peintre applicateur de revêtements",
-   "filiere": "Bâtiment, Travaux publics",
-   "variantes": [
-    "Peintre-Applicateur de Revêtements"
-   ]
+   "variantes": [],
+   "rncp": "41834"
   },
   {
    "diplome": "CAP",
@@ -539,7 +1319,223 @@
    "filiere": "Bâtiment, Travaux publics",
    "variantes": [
     "Electricien"
-   ]
+   ],
+   "rncp": "38401"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Étancheur du bâtiment et des travaux publics",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "37892"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Installateur en froid et conditionnement d’air",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "38560"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Maçon",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "41830"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Marbrier du bâtiment et de la décoration",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "38393"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Menuisier aluminium-verre",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "37893"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Menuisier fabricant",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "41835"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Menuisier installateur",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "41836"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Métallier",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "41831"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Métiers du plâtre et de l’isolation",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "39032"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Monteur en installations sanitaires",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "38305"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Monteur en installations thermiques",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "38306"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Peintre applicateur de revêtements",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [
+    "Peintre-Applicateur de Revêtements"
+   ],
+   "rncp": "39036"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Staffeur ornemaniste",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "36427"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Tailleur de pierre",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "38310"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Aménagement et finition du bâtiment",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "38229"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Géomètre",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "39269"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Installateur en chauffage, climatisation et énergies renouvelables",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "42117"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Interventions sur le patrimoine bâti, option A maçonnerie",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "41014"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Interventions sur le patrimoine bâti, option B charpente",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "41014"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Interventions sur le patrimoine bâti, option C couverture",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "41014"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance et efficacité énergétique",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "42761"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Menuiserie aluminium-verre",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "39806"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers de l’électricité et de ses environnements connectés",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [
+    "MELEC",
+    "Métiers de l'Electricité et de ses Environnements"
+   ],
+   "rncp": "38878"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers du froid et des énergies renouvelables",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "42762"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers et arts de la pierre",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "38223"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Organisation et réalisation du gros oeuvre",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "41940"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Ouvrages du bâtiment : métallerie",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "39514"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien d’études du bâtiment, option A études et économie",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "39033"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien d’études du bâtiment, option B assistant en architecture",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "39033"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Travaux publics",
+   "filiere": "Bâtiment, Travaux publics",
+   "variantes": [],
+   "rncp": "37385"
   },
   {
    "diplome": "CAP",
@@ -547,7 +1543,8 @@
    "filiere": "Coiffure, Esthétique",
    "variantes": [
     "Esthétique, Cosmétique, Parfumerie"
-   ]
+   ],
+   "rncp": "39030"
   },
   {
    "diplome": "CAP",
@@ -555,65 +1552,57 @@
    "filiere": "Coiffure, Esthétique",
    "variantes": [
     "Coiffure"
-   ]
+   ],
+   "rncp": "39266"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Métiers de l’accueil",
-   "filiere": "Commerce, Vente, Logistique",
-   "variantes": []
+   "intitule": "Esthétique cosmétique parfumerie",
+   "filiere": "Coiffure, Esthétique",
+   "variantes": [],
+   "rncp": "36331"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Métiers du commerce et de la vente, option A animation et gestion de l’espace commercial",
-   "filiere": "Commerce, Vente, Logistique",
-   "variantes": [
-    "MCV A"
-   ]
+   "intitule": "Métiers de la coiffure",
+   "filiere": "Coiffure, Esthétique",
+   "variantes": [],
+   "rncp": "40707"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Métiers du commerce et de la vente, option B prospection clientèle et valorisation de l’offre commerciale",
-   "filiere": "Commerce, Vente, Logistique",
-   "variantes": [
-    "MCV B"
-   ]
-  },
-  {
-   "diplome": "Bac pro",
-   "intitule": "Technicien conseil vente en alimentation",
-   "filiere": "Commerce, Vente, Logistique",
-   "variantes": []
-  },
-  {
-   "diplome": "Bac pro",
-   "intitule": "Technicien conseil vente en animalerie",
-   "filiere": "Commerce, Vente, Logistique",
-   "variantes": [
-    "TCV"
-   ]
-  },
-  {
-   "diplome": "Bac pro",
-   "intitule": "Technicien conseil vente univers jardinerie",
-   "filiere": "Commerce, Vente, Logistique",
-   "variantes": [
-    "TCV"
-   ]
+   "intitule": "Perruquier posticheur",
+   "filiere": "Coiffure, Esthétique",
+   "variantes": [],
+   "rncp": "38308"
   },
   {
    "diplome": "CAP",
-   "intitule": "Fleuriste",
+   "intitule": "Conducteur routier de marchandises, option livraisons de proximité",
    "filiere": "Commerce, Vente, Logistique",
-   "variantes": []
+   "variantes": [],
+   "rncp": "40995"
   },
   {
    "diplome": "CAP",
-   "intitule": "Opérateur/opératrice logistique",
+   "intitule": "Conducteur routier de marchandises, option livraisons longue distance",
    "filiere": "Commerce, Vente, Logistique",
-   "variantes": [
-    "Opérateur, Opératrice Logistique"
-   ]
+   "variantes": [],
+   "rncp": "40995"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Déménageur sur véhicule utilitaire léger",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "37895"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Emballeur professionnel",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "42143"
   },
   {
    "diplome": "CAP",
@@ -622,19 +1611,108 @@
    "variantes": [
     "EPC",
     "Equipier Polyvalent du Commerce"
-   ]
+   ],
+   "rncp": "40994"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Fleuriste",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "38400"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Fleuriste de mode",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "39035"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Opérateur, opératrice logistique",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [
+    "CAP Opérateur/opératrice logistique",
+    "Opérateur, Opératrice Logistique"
+   ],
+   "rncp": "42142"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Opérateur/opératrice de service - relation client et livraison",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "38403"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Commercialisation et services en restauration",
-   "filiere": "Hôtellerie, Restauration",
-   "variantes": []
+   "intitule": "Conducteur routier de marchandises",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "40706"
   },
   {
    "diplome": "Bac pro",
-   "intitule": "Cuisine",
-   "filiere": "Hôtellerie, Restauration",
-   "variantes": []
+   "intitule": "Métiers de la logistique",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "40687"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers de l’accueil",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "38397"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers du commerce et de la vente, option A animation et gestion de l’espace commercial",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [
+    "MCV A"
+   ],
+   "rncp": "38399"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers du commerce et de la vente, option B prospection clientèle et valorisation de l’offre commerciale",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [
+    "MCV B"
+   ],
+   "rncp": "38399"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Organisation de transport de marchandises",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "40993"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien conseil vente en alimentation (produits alimentaires et boissons)",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [
+    "Bac pro Technicien conseil vente en alimentation"
+   ],
+   "rncp": "41938"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien conseil vente en animalerie",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "38856"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien conseil vente univers jardinerie",
+   "filiere": "Commerce, Vente, Logistique",
+   "variantes": [],
+   "rncp": "41062"
   },
   {
    "diplome": "CAP",
@@ -644,13 +1722,15 @@
     "CSHCR",
     "Commercialisation Services Hôtel-Café-Restaurant",
     "CAP Commercialisation services hôtel-café-restaurant"
-   ]
+   ],
+   "rncp": "38424"
   },
   {
    "diplome": "CAP",
    "intitule": "Cuisine",
    "filiere": "Hôtellerie, Restauration",
-   "variantes": []
+   "variantes": [],
+   "rncp": "38430"
   },
   {
    "diplome": "CAP",
@@ -659,7 +1739,114 @@
    "variantes": [
     "PSR",
     "CAP Production et service en restaurations"
-   ]
+   ],
+   "rncp": "42120"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers de la restauration, option A métiers du service et de la relation clients",
+   "filiere": "Hôtellerie, Restauration",
+   "variantes": [
+    "Bac pro Commercialisation et services en restauration"
+   ],
+   "rncp": ""
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers de la restauration, option B métiers de la cuisine",
+   "filiere": "Hôtellerie, Restauration",
+   "variantes": [
+    "Bac pro Cuisine"
+   ],
+   "rncp": ""
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Agent de la qualité de l’eau",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "38741"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Composites, plastiques chaudronnés",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "38432"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Conducteur d’installations de production",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "36429"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Industries chimiques",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "39699"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Interventions en maintenance technique des bâtiments",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [
+    "IMTB"
+   ],
+   "rncp": "41833"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Métiers de la fonderie",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "37898"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Métiers de l’usinage",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "42750"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Mouleur noyauteur : cuivre et bronze",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "42114"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Réalisations industrielles en chaudronnerie ou soudage, option A chaudronnerie",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [
+    "CAP Réalisation industrielle en chaudronnerie et soudage, option A chaudronnerie"
+   ],
+   "rncp": "38568"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Réalisations industrielles en chaudronnerie ou soudage, option B soudage",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "38568"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Fonderie",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "40082"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Laboratoire contrôle qualité",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "38318"
   },
   {
    "diplome": "Bac pro",
@@ -668,7 +1855,29 @@
    "variantes": [
     "Maintenance des Systèmes de Production",
     "MSPC"
-   ]
+   ],
+   "rncp": "42118"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Microtechniques",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "38423"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Modélisation et prototypage 3D",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "36191"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Optique photonique : technologies de la lumière",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "37490"
   },
   {
    "diplome": "Bac pro",
@@ -676,7 +1885,29 @@
    "filiere": "Industrie, Maintenance",
    "variantes": [
     "PLP"
-   ]
+   ],
+   "rncp": "36428"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Plastiques et composites",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "38566"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Procédés de la chimie, de l’eau et des papiers-cartons",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "38499"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Production en industries pharmaceutiques, alimentaires et cosmétiques",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "37699"
   },
   {
    "diplome": "Bac pro",
@@ -684,59 +1915,78 @@
    "filiere": "Industrie, Maintenance",
    "variantes": [
     "TCI"
-   ]
-  },
-  {
-   "diplome": "Bac pro",
-   "intitule": "Technicien en réalisation de produits mécaniques",
-   "filiere": "Industrie, Maintenance",
-   "variantes": [
-    "Technicien en Réalisation de Produits"
-   ]
+   ],
+   "rncp": "38337"
   },
   {
    "diplome": "Bac pro",
    "intitule": "Technicien en réalisation de produits mécaniques, option réalisation et maintenance des outillages",
    "filiere": "Industrie, Maintenance",
-   "variantes": []
+   "variantes": [],
+   "rncp": "41015"
   },
   {
    "diplome": "Bac pro",
    "intitule": "Technicien en réalisation de produits mécaniques, option réalisation et suivi de productions",
    "filiere": "Industrie, Maintenance",
-   "variantes": []
+   "variantes": [],
+   "rncp": "41015"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien en transport et distribution des gaz",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "40437"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Techniques d’interventions sur installations nucléaires",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "38573"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Traitements des matériaux",
+   "filiere": "Industrie, Maintenance",
+   "variantes": [],
+   "rncp": "39516"
   },
   {
    "diplome": "CAP",
-   "intitule": "Interventions en maintenance technique des bâtiments",
-   "filiere": "Industrie, Maintenance",
-   "variantes": [
-    "IMTB"
-   ]
+   "intitule": "Métiers de l’enseigne et de la signalétique",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "39703"
   },
   {
    "diplome": "CAP",
-   "intitule": "Réalisations industrielles en chaudronnerie ou soudage",
-   "filiere": "Industrie, Maintenance",
-   "variantes": [
-    "Réalisation Industrielle en Chaudronnerie et Soudage",
-    "RICS",
-    "CAP Réalisation industrielle en chaudronnerie et soudage"
-   ]
+   "intitule": "Sérigraphie industrielle",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "38411"
   },
   {
    "diplome": "CAP",
-   "intitule": "Réalisations industrielles en chaudronnerie ou soudage, option A chaudronnerie",
-   "filiere": "Industrie, Maintenance",
-   "variantes": [
-    "CAP Réalisation industrielle en chaudronnerie et soudage, option A chaudronnerie"
-   ]
+   "intitule": "Signalétique et décors graphiques",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "37305"
   },
   {
-   "diplome": "CAP",
-   "intitule": "Réalisations industrielles en chaudronnerie ou soudage, option B soudage",
-   "filiere": "Industrie, Maintenance",
-   "variantes": []
+   "diplome": "Bac pro",
+   "intitule": "Artisanat et métiers d’art, option communication visuelle plurimédia",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "37232"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Artisanat et métiers d’art, option métiers de l’enseigne et de la signalétique",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "36425"
   },
   {
    "diplome": "Bac pro",
@@ -744,7 +1994,8 @@
    "filiere": "Numérique, Gestion",
    "variantes": [
     "AGORA"
-   ]
+   ],
+   "rncp": "40705"
   },
   {
    "diplome": "Bac pro",
@@ -754,7 +2005,158 @@
     "CIEL",
     "Cybersécurité, Informatique & Réseaux",
     "Bac pro Cybersécurité, informatique & réseaux, électronique"
-   ]
+   ],
+   "rncp": "37489"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Façonnage de produits imprimés, routage",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "38422"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Photographie",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "37233"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Réalisation de produits imprimés et plurimédia, option A productions graphiques",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "38567"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Réalisation de produits imprimés et plurimédia, option B productions imprimées",
+   "filiere": "Numérique, Gestion",
+   "variantes": [],
+   "rncp": "38567"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Accompagnant éducatif petite enfance",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [
+    "AEPE",
+    "Accompagnant Educatif Petite Enfance"
+   ],
+   "rncp": "38565"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Agent accompagnant au grand âge",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "37669"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Agent de prévention et de médiation",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "37240"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Agent de sécurité",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "38226"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Agent vérificateur d’appareils extincteurs",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "38228"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Certificat de préposé au tir",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": ""
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Conducteur agent d’accueil en autobus et autocar",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [
+    "CAP Agent d’accueil et de conduite routière, transport de voyageurs"
+   ],
+   "rncp": "37598"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Gardien d’immeubles",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "40308"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Métiers du football",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "38877"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Opérateur en appareillage orthopédique-spécialité orthoprothèse",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "37486"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Opérateur en appareillage orthopédique-spécialité podo-orthèse",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "37487"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Propreté et prévention des biocontaminations",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "40309"
+  },
+  {
+   "diplome": "CAP",
+   "intitule": "Valorisation des matières et propreté des espaces urbains",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [
+    "CAP Gestion des déchets et propreté urbaine",
+    "CAP Valorisation des matières et propreté des espaces urbains"
+   ],
+   "rncp": "40310"
+  },
+  {
+   "diplome": "CAPa",
+   "intitule": "Services aux personnes et vente en espace rural",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [
+    "SAPVER"
+   ],
+   "rncp": "38390"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Accompagnement, soins et services à la personne",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "37231"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Animation-enfance et personnes âgées",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "41187"
   },
   {
    "diplome": "Bac pro",
@@ -762,7 +2164,29 @@
    "filiere": "Services aux personnes, Santé",
    "variantes": [
     "Bac pro Hygiène propreté et stérilisation"
-   ]
+   ],
+   "rncp": "40312"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Maintenance environnementale et propreté des espaces urbains",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "40311"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Métiers de la sécurité",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "39133"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Optique lunetterie",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "38456"
   },
   {
    "diplome": "Bac pro",
@@ -774,7 +2198,15 @@
     "Bac pro Service aux personnes et aux territoires",
     "Bac pro Service à la personne et animations dans les territoires",
     "Bac pro Services aux personnes et animation des territoires"
-   ]
+   ],
+   "rncp": "36788"
+  },
+  {
+   "diplome": "Bac pro",
+   "intitule": "Technicien en appareillage orthopédique",
+   "filiere": "Services aux personnes, Santé",
+   "variantes": [],
+   "rncp": "37947"
   },
   {
    "diplome": "Bac pro",
@@ -783,44 +2215,8 @@
    "variantes": [
     "Technicien prothèse dentaire",
     "Bac pro Technicien prothèse dentaire"
-   ]
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Accompagnant éducatif petite enfance",
-   "filiere": "Services aux personnes, Santé",
-   "variantes": [
-    "AEPE",
-    "Accompagnant Educatif Petite Enfance"
-   ]
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Agent d’accueil et de conduite routière, transport de voyageurs",
-   "filiere": "Services aux personnes, Santé",
-   "variantes": []
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Gestion des déchets et propreté urbaine",
-   "filiere": "Services aux personnes, Santé",
-   "variantes": [
-    "CAP Valorisation des matières et propreté des espaces urbains"
-   ]
-  },
-  {
-   "diplome": "CAP",
-   "intitule": "Propreté et prévention des biocontaminations",
-   "filiere": "Services aux personnes, Santé",
-   "variantes": []
-  },
-  {
-   "diplome": "CAPa",
-   "intitule": "Services aux personnes et vente en espace rural",
-   "filiere": "Services aux personnes, Santé",
-   "variantes": [
-    "SAPVER"
-   ]
+   ],
+   "rncp": "41063"
   }
  ],
  "regles": [
@@ -828,5 +2224,6 @@
   "Option : « , option X libellé » ; pas d'abréviation « opt. ».",
   "Sigles (EPC, AEPE, SAPVER…) développés ; le sigle peut suivre entre parenthèses.",
   "Remarques (site, durée, « en apprentissage ») sorties de l'intitulé, dans le champ « remarque »."
- ]
+ ],
+ "source": "https://data.onisep.fr (jeu 5fa591127f501)"
 }
