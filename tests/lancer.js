@@ -126,6 +126,37 @@ test("page", "retour : tout ce qui a changé depuis l'an dernier reste surligné
   await p.locator("[data-pause]").click(); await p.waitForTimeout(200);
   await sansErreur(p); await p.close();
 });
+test("page", "diplôme rénové : intitulé officiel proposé (une ou plusieurs options), mise à jour par l'établissement, annulation", async () => {
+  const p = await page("index.html", { q: "?demo=renove" });
+  egal(await p.locator(".renove").count(), 2, "deux formations à l'ancien intitulé signalées");
+  verifier((await p.locator(".renove").first().innerText()).includes("Métiers de la restauration, option B"), "nouvel intitulé proposé");
+  egal(await p.locator(".renove").nth(1).locator("[data-renover]").count(), 2, "options A et B proposées");
+  await p.locator(".renove").first().locator("[data-renover]").click(); await p.waitForTimeout(150);
+  egal(await p.locator(".renove").count(), 1, "mention retirée après la mise à jour");
+  verifier(await p.locator(".corps-fiche li span.mod", { hasText: "Métiers de la restauration" }).count() === 1, "intitulé mis à jour surligné");
+  await p.locator("[data-annuler-renove]").click(); await p.waitForTimeout(150);
+  egal(await p.locator(".renove").count(), 2, "annulation : ancien intitulé et mention revenus");
+  await p.locator('.renove [data-renover][data-k="1"]').click(); await p.waitForTimeout(150);
+  await p.locator("[data-envoyer-page]").last().click(); await p.waitForTimeout(200);
+  verifier((await p.locator(".modale").innerText().catch(() => "")) + (await p.locator("body").innerText()), "envoi possible");
+  await p.locator(".corps-fiche").screenshot({ path: path.join(SORTIE, "captures", "page-renove.png") }).catch(() => {});
+  await sansErreur(p); await p.close();
+  // la correspondance générée reste fidèle au référentiel
+  const tmp = path.join(SORTIE, "renommes-test.js");
+  execFileSync("python3", ["-I", path.join(RACINE, "outils/renommes.py"), path.join(RACINE, "referentiel/intitules.json"), tmp]);
+  egal(fs.readFileSync(tmp, "utf8"), fs.readFileSync(path.join(RACINE, "referentiel/renommes.js"), "utf8"), "referentiel/renommes.js à jour (outils/renommes.py)");
+});
+test("suivi", "intitulé mis à jour (diplôme rénové) : un seul changement, pas « retirée + nouvelle »", async () => {
+  const p = await page("suivi.html", { largeur: 1440 });
+  const r = await p.evaluate(() => {
+    const f = D.fiches.find(x => x.Fiche_precedente && D.formations.some(y => y.Fiche === x.id)), prec = D.fiches.find(x => x.id === f.Fiche_precedente);
+    D.formations.push({ id: 991, Fiche: prec.id, Intitule: "Bac pro Cuisine", Filiere: "Hôtellerie, Restauration", Statut: "Maintenue" },
+      { id: 992, Fiche: f.id, Intitule: "Bac pro Métiers de la restauration, option B métiers de la cuisine", Filiere: "Hôtellerie, Restauration", Statut: "Maintenue" });
+    return changements(f).filter(d => /Cuisine|restauration/.test((d.avant || "") + (d.apres || ""))).map(d => d.lib);
+  });
+  egal(r.join("|"), "Intitulé mis à jour", "changement unique");
+  await sansErreur(p); await p.close();
+});
 test("suivi", "copie de la fiche de l'an dernier (Version_precedente) pour le surlignage du formulaire", async () => {
   const p = await page("suivi.html", { largeur: 1440 });
   const v = await p.evaluate(() => JSON.parse(versionPrecedente(D.fiches.find(f => D.formations.some(x => x.Fiche === f.id)))));

@@ -86,6 +86,7 @@ function apparier(avant, apres, ...regles) { // règles de la plus stricte à la
 }
 // m (facultatif) : reçoit l'état de chaque élément pour la fenêtre de comparaison :
 // m.avant / m.apres : Map(ligne ou nom de champ -> { cl: "new" | "mod" | "old" | "del", ch: [n° de changement] })
+const RENOMMES_S = Object.fromEntries(Object.entries(window.INTITULES_RENOMMES || {}).map(([k, v]) => [norm(k), v]));
 function changements(f, m) {
   const prec = D.fiches.find(x => x.id === f.Fiche_precedente);
   if (!prec) return null;
@@ -96,13 +97,15 @@ function changements(f, m) {
   const de = (t, id) => D[t].filter(r => r.Fiche === id);
   const fo0 = de("formations", prec.id), fo1 = de("formations", f.id);
   const memeFo = (a, b) => norm(a.Intitule) === norm(b.Intitule);
+  const renomme = (a, b) => (RENOMMES_S[norm(a.Intitule)] || []).some(x => norm(x) === norm(b.Intitule)); // intitulé mis à jour (diplôme rénové)
   const fo = apparier(fo0, fo1, (a, b) => memeFo(a, b) && norm(a.Lieu) === norm(b.Lieu) && norm(a.Filiere) === norm(b.Filiere) && norm(a.Remarque) === norm(b.Remarque),
-    (a, b) => memeFo(a, b) && norm(a.Lieu) === norm(b.Lieu));
+    (a, b) => memeFo(a, b) && norm(a.Lieu) === norm(b.Lieu), (a, b) => renomme(a, b) && norm(a.Lieu) === norm(b.Lieu));
   for (const n of fo1) {
     const o = fo.paires.get(n);
     if (!o && fo.restants.some(x => memeFo(x, n))) continue; // traité plus bas (changement de site)
     if (!o) push({ type: "Formation", lib: "Nouvelle", apres: n.Intitule }, null, "", n, "new");
     else if (n.Statut === "Fermée" && o.Statut !== "Fermée") push({ type: "Formation", lib: "Fermée", avant: n.Intitule }, o, "old", n, "del");
+    else if (!memeFo(o, n)) push({ type: "Formation", lib: "Intitulé mis à jour", avant: o.Intitule, apres: n.Intitule }, o, "old", n, "mod");
     else if (norm(n.Remarque) !== norm(o.Remarque)) push({ type: "Formation", lib: "Remarque · " + n.Intitule, avant: o.Remarque, apres: n.Remarque }, o, "old", n, "mod");
   }
   // formations non appariées sur le même site : même intitulé ailleurs = changement de site

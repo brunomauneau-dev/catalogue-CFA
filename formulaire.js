@@ -83,6 +83,11 @@ function demo() {
     accomp: [{ id: 1, Fiche: 1, Groupe: "Candidature et entretien", Action: "Entretien individuel", Cochee: true },
              { id: 2, Fiche: 1, Groupe: "Recherche d'entreprise", Action: "Job dating", Cochee: false }],
   };
+  if (/renove/.test(location.search)) { // démonstration : intitulés d'avant la rénovation des diplômes
+    ETAT.formations.push({ id: 3, Fiche: 1, Intitule: "Bac pro Cuisine", Filiere: "Hôtellerie, Restauration", Statut: "Maintenue" },
+      { id: 4, Fiche: 1, Intitule: "CAP Réalisations industrielles en chaudronnerie ou soudage", Filiere: "Industrie, Maintenance", Statut: "Maintenue" });
+    REF.push(...[["Bac pro", "Métiers de la restauration, option B métiers de la cuisine", "Hôtellerie, Restauration"], ["CAP", "Réalisations industrielles en chaudronnerie ou soudage, option A chaudronnerie", "Industrie, Maintenance"], ["CAP", "Réalisations industrielles en chaudronnerie ou soudage, option B soudage", "Industrie, Maintenance"]].map(([Diplome, Intitule, Filiere], k) => ({ id: 50 + k, Diplome, Intitule, Filiere })));
+  }
   if (/retour/.test(location.search)) { // démonstration d'un retour : la fiche a déjà été corrigée lors d'une visite précédente
     FICHE[PREC] = JSON.stringify({ fiche: { ...FICHE, Telephone: "05 00 00 00 99" }, contacts: ETAT.contacts.map(({ id, Fiche, ...c }) => c),
       formations: [{ Intitule: "CAP Maçon", Filiere: "Bâtiment, Travaux publics", Lieu: "", Remarque: "" }],
@@ -109,6 +114,7 @@ function baseAnneePrecedente() {
     contacts: [(a, b) => ["Nom", "Fonction", "Telephone", "Mail"].every(c => eg(a, b, c)), (a, b) => plein(a, "Nom") && eg(a, b, "Nom"), (a, b) => !plein(a, "Nom") && plein(a, "Fonction") && eg(a, b, "Fonction")],
     accomp: [(a, b) => eg(a, b, "Action"), (a, b) => eg(a, b, "Groupe")],
   };
+  regles.formations.push((a, b) => (RENOMMES[simple(a.Intitule)] || []).some(x => simple(x) === simple(b.Intitule))); // intitulé mis à jour par l'établissement
   for (const t of ["contacts", "formations", "accomp"]) {
     const libres = [...(p[t] || [])], lignes = (ORIG[t] || []).filter(l => l.id); base[t] = [];
     for (const regle of regles[t]) for (const l of lignes) {
@@ -177,6 +183,13 @@ window.contactAVerifier = contactAVerifier;
 const libRef = r => (r.Diplome ? r.Diplome + " " : "") + r.Intitule;
 const simple = s => String(s ?? "").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim().toLowerCase(); // apostrophe droite ou typographique
 const trouverRef = v => REF.find(r => simple(libRef(r)) === simple(v));
+// Intitulé ancien (diplôme rénové) ou sans option : intitulé(s) officiel(s) proposé(s) à l'établissement (referentiel/renommes.js)
+const RENOMMES = Object.fromEntries(Object.entries(window.INTITULES_RENOMMES || {}).map(([k, v]) => [simple(k), v]));
+const sansPonct = v => simple(v).replace(/[-,]/g, " ").replace(/\s+/g, " ").trim();
+const candidatsRenove = intit => { // rien à signaler si seul un trait d'union ou une virgule diffère
+  const c = trouverRef(intit) ? [] : (RENOMMES[simple(intit)] || []);
+  return c.length === 1 && sansPonct(c[0]) === sansPonct(intit) ? [] : c;
+};
 
 // ---------- Affichage ----------
 function champ(table, idx, c, libelle, ligne) {
@@ -329,6 +342,7 @@ function recapChangements() {
     if (estNouveau(l) && !l._suppr) out.push(`Formation ajoutée : ${l.Intitule}`);
     else if (!estNouveau(l) && l.Statut === "Fermée" && baseDe("formations", l._base).Statut !== "Fermée") out.push(`Formation retirée : ${l.Intitule}`);
     else if (!estNouveau(l) && diffBase("formations", l, "Remarque")) out.push(`Précision modifiée : ${l.Intitule}`);
+    if (!estNouveau(l) && !l._suppr && l.Statut !== "Fermée" && diffBase("formations", l, "Intitule")) out.push(`Intitulé mis à jour : ${l.Intitule}`);
   }
   const ctNv = ETAT.contacts.filter(l => estNouveau(l) && !l._suppr).length, ctSup = ETAT.contacts.filter(l => !estNouveau(l) && l._suppr).length;
   const ctMod = ETAT.contacts.filter(l => !estNouveau(l) && !l._suppr && CHAMPS_CONTACT.some(([c]) => diffBase("contacts", l, c))).length;
@@ -393,9 +407,14 @@ function afficherPage() {
   for (const [l, i] of fos) { const k = (parSite ? l.Lieu : null) || l.Filiere || "Autres formations"; if (!grp.has(k)) grp.set(k, []); grp.get(k).push([l, i]); }
   const forms = [...grp].map(([k, items]) => `<div class="grp">› ${esc(k)}</div><ul>${items.map(([l, i]) => {
     const ferme = l.Statut === "Fermée";
-    return `<li class="${ferme ? "barre" : ""}"><span class="${estNouveau(l) ? "nouv" : ""}">${esc(l.Intitule)}</span>${estNouveau(l) ? ` <small class="tag-nouv">nouvelle</small>` : ""}
+    const cands = ferme ? [] : candidatsRenove(l.Intitule);
+    const renove = !cands.length ? "" : cands.length === 1
+      ? `<div class="renove">Ce diplôme a été rénové. Intitulé officiel : <b>${esc(cands[0])}</b> <button class="lien-btn" data-renover="${i}" data-k="0">Mettre à jour</button></div>`
+      : `<div class="renove">Ce diplôme existe désormais avec une option. Précisez laquelle : ${cands.map((c, k) => `<button class="lien-btn" data-renover="${i}" data-k="${k}">${esc(c.replace(/^.*, option /, "option "))}</button>`).join(" ")}</div>`;
+    const annuler = l.id && changeChamp("formations", l, "Intitule") ? ` <button class="remettre" data-annuler-renove="${i}">↶ annuler</button>` : "";
+    return `<li class="${ferme ? "barre" : ""}"><span class="${estNouveau(l) ? "nouv" : !estNouveau(l) && diffBase("formations", l, "Intitule") ? "mod" : ""}">${esc(l.Intitule)}</span>${annuler}${estNouveau(l) ? ` <small class="tag-nouv">nouvelle</small>` : ""}
       ${ferme ? btnRemettre("formations", i) : btnX("formations", i)}
-      <div class="rem">${ed("formations", i, "Remarque", l.Remarque, "+ précision (durée, rythme…)", "ph-discret")}</div></li>`;
+      ${renove}<div class="rem">${ed("formations", i, "Remarque", l.Remarque, "+ précision (durée, rythme…)", "ph-discret")}</div></li>`;
   }).join("")}</ul>`).join("") || `<p class="vide">Aucune formation.</p>`;
   const lieux = [...new Set(ETAT.formations.map(l => l.Lieu).filter(Boolean))];
   const ajoutForm = AJOUT === "formation" ? `<div class="panneau-ajout" id="panForm">
@@ -554,6 +573,12 @@ async function surClicPage(e) {
     else if (d.retirer === "accomp") { if (estNouveau(l)) l._suppr = true; else l.Cochee = false; }
     else l._suppr = true;
     afficher(); return planifier();
+  }
+  if (d.annulerRenove) { const l = ETAT.formations[+d.annulerRenove], o = orig("formations", l.id); if (o) { l.Intitule = o.Intitule; l.Filiere = o.Filiere; afficher(); return planifier(); } return; }
+  if (d.renover) { // l'établissement choisit l'intitulé officiel de son diplôme rénové
+    const l = ETAT.formations[+d.renover], c = candidatsRenove(l.Intitule)[+d.k], r = c && trouverRef(c);
+    if (c) { l.Intitule = c; if (r && r.Filiere) l.Filiere = r.Filiere; afficher(); return planifier(); }
+    return;
   }
   if (d.remettre) {
     const l = ETAT[d.remettre][+d.i];
